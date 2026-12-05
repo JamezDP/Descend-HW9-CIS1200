@@ -25,7 +25,7 @@ public class RunDescend implements Runnable {
         status_panel.add(status);
 
         // Main playing area
-        final GameCourt court = new GameCourt(status);
+        final DescendCourt court = new DescendCourt(status);
         frame.add(court, BorderLayout.CENTER);
 
         // Reset button

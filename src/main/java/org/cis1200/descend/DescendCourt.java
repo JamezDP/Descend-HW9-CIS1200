@@ -12,12 +12,11 @@ import java.awt.event.KeyEvent;
  * with one another. Take time to understand how the timer interacts with the
  * different methods and how it repaints the GUI on every tick().
  */
-public class GameCourt extends JPanel {
+public class DescendCourt extends JPanel {
 
     // the state of the game logic
-    private Square square; // the Black Square, keyboard control
+    private Player square; // the Black Square, keyboard control
     private Circle snitch; // the Golden Snitch, bounces
-    private Poison poison; // the Poison Mushroom, doesn't move
 
     private boolean playing = false; // whether the game is running
     private final JLabel status; // Current status text, i.e. "Running..."
@@ -30,7 +29,7 @@ public class GameCourt extends JPanel {
     // Update interval for timer, in milliseconds
     public static final int INTERVAL = 35;
 
-    public GameCourt(JLabel status) {
+    public DescendCourt(JLabel status) {
         // creates border around the court area, JComponent method
         setBorder(BorderFactory.createLineBorder(Color.BLACK));
 
@@ -79,8 +78,8 @@ public class GameCourt extends JPanel {
      * (Re-)set the game to its initial state.
      */
     public void reset() {
-        square = new Square(COURT_WIDTH, COURT_HEIGHT, Color.BLACK);
-        poison = new Poison(COURT_WIDTH, COURT_HEIGHT);
+        square = new Player(COURT_WIDTH, COURT_HEIGHT, Color.BLACK);
+        //poison = new Poison(COURT_WIDTH, COURT_HEIGHT);
         snitch = new Circle(COURT_WIDTH, COURT_HEIGHT, Color.YELLOW);
 
         playing = true;
@@ -103,16 +102,16 @@ public class GameCourt extends JPanel {
             // make the snitch bounce off walls...
             snitch.bounce(snitch.hitWall());
             // ...and the mushroom
-            snitch.bounce(snitch.hitObj(poison));
+            //snitch.bounce(snitch.hitObj(poison));
 
             // check for the game end conditions
-            if (square.intersects(poison)) {
-                playing = false;
-                status.setText("You lose!");
-            } else if (square.intersects(snitch)) {
-                playing = false;
-                status.setText("You win!");
-            }
+//            if (square.intersects(poison)) {
+//                playing = false;
+//                status.setText("You lose!");
+//            } else if (square.intersects(snitch)) {
+//                playing = false;
+//                status.setText("You win!");
+//            }
 
             // update the display
             repaint();
@@ -123,7 +122,6 @@ public class GameCourt extends JPanel {
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
         square.draw(g);
-        poison.draw(g);
         snitch.draw(g);
     }
 
