@@ -30,6 +30,12 @@ public class DescendCourt extends JPanel {
     // Update interval for timer, in milliseconds
     public static final int INTERVAL = 35;
 
+    //tile colors
+    public static final Color STAIRS_COLOR = new Color(100, 60, 12);
+    public static final Color SAVE_COLOR = new Color(230, 200, 100);
+    public static final Color PLAYER_COLOR = new Color(28, 28, 30);
+
+
     public DescendCourt(JLabel status) {
         // creates border around the court area, JComponent method
         setBorder(BorderFactory.createLineBorder(Color.BLACK));
@@ -79,7 +85,7 @@ public class DescendCourt extends JPanel {
      * (Re-)set the game to its initial state.
      */
     public void reset() {
-        square = new Player(COURT_WIDTH, COURT_HEIGHT, Color.BLUE);
+        square = new Player(COURT_WIDTH, COURT_HEIGHT, PLAYER_COLOR);
         //poison = new Poison(COURT_WIDTH, COURT_HEIGHT);
         //snitch = new Circle(COURT_WIDTH, COURT_HEIGHT, Color.YELLOW);
 
@@ -131,10 +137,10 @@ public class DescendCourt extends JPanel {
                     g.setColor(Color.DARK_GRAY);
                 }
                 if (tile == Tile.STAIRS) {
-                    g.setColor(Color.MAGENTA);
+                    g.setColor(STAIRS_COLOR);
                 }
                 if (tile == Tile.SAVE) {
-                    g.setColor(Color.WHITE);
+                    g.setColor(SAVE_COLOR);
                 }
                 g.fillRect(c * DescendModel.TILE_SIZE, r * DescendModel.TILE_SIZE,
                         DescendModel.TILE_SIZE, DescendModel.TILE_SIZE);
