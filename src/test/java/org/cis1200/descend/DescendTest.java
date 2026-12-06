@@ -16,15 +16,15 @@ public class DescendTest {
 
         for (int r = 0; r < model.numRows(); r++) {
             for (int c = 0; c < model.numCols(); c++) {
-                if (model.getTile(r,c) == Tile.FLOOR || model.getTile(r,c) == Tile.STAIRS){
-                    assertTrue(model.isWalkable(r,c));
+                if (model.getTile(r, c) == Tile.FLOOR || model.getTile(r, c) == Tile.STAIRS) {
+                    assertTrue(model.isWalkable(r, c));
                 }
             }
         }
 
-        assertFalse(model.isWalkable(0,0));
-        assertFalse(model.isWalkable(-1,-1));
-        assertFalse(model.isWalkable(DescendModel.ROWS,DescendModel.COLS));
+        assertFalse(model.isWalkable(0, 0));
+        assertFalse(model.isWalkable(-1, -1));
+        assertFalse(model.isWalkable(DescendModel.ROWS, DescendModel.COLS));
 
     }
 

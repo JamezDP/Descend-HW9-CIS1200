@@ -12,7 +12,7 @@ public class DescendModel {
 
 
     public DescendModel() {
-        square = new Player(COLS * TILE_SIZE, ROWS * TILE_SIZE, DescendCourt.PLAYER_COLOR);
+        square = new Player(COLS * TILE_SIZE, ROWS * TILE_SIZE);
 
         grid = new Tile[ROWS][COLS];
 
@@ -56,12 +56,36 @@ public class DescendModel {
         return grid[0].length;
     }
 
-    public Player getPlayer(){
+    public Player getPlayer() {
         return square;
     }
 
-    public void movePlayer(){
-        square.move();
+    public boolean isStandable(int x, int y, int width, int height) {
+        int leftCol = x / TILE_SIZE;
+        int rightCol = (x + width - 1) / TILE_SIZE;
+        int topRow = y / TILE_SIZE;
+        int bottomRow = (y + height - 1) / TILE_SIZE;
+        boolean topLeft = isWalkable(topRow, leftCol);
+        boolean topRight = isWalkable(topRow, rightCol);
+        boolean bottomLeft = isWalkable(bottomRow, leftCol);
+        boolean bottomRight = isWalkable(bottomRow, rightCol);
+        return (topLeft && topRight && bottomLeft && bottomRight);
+    }
+
+    public void movePlayer() {
+        //anticipate where player will move
+        int nextX = square.getPx() + square.getVx();
+        int nextY = square.getPy() + square.getVy();
+        //check to see if x or y can legally move
+        boolean checkX = isStandable(nextX, square.getPy(), square.getWidth(), square.getHeight());
+        boolean checkY = isStandable(square.getPx(), nextY, square.getWidth(), square.getHeight());
+
+        if (checkX) {
+            square.setPx(nextX);
+        }
+        if (checkY) {
+            square.setPy(nextY);
+        }
     }
 
 }
