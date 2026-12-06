@@ -3,7 +3,8 @@ package org.cis1200.descend;
 public enum Tile {
     FLOOR(true),
     WALL(false),
-    STAIRS(true);
+    STAIRS(true),
+    SAVE(true);
 
     private final boolean walkable;
 

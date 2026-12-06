@@ -10,29 +10,24 @@ public class DescendModel {
     }
 
     public Tile getTile(int row, int col) {
-        Tile tile;
-        try {
-            tile = grid[row][col];
-        } catch (ArrayIndexOutOfBoundsException e) {
-            return null;
-        }
-        return tile;
+        return grid[row][col];
     }
 
     public boolean isWalkable(int row, int col) {
-        Tile tile = getTile(row, col);
-        if (row < 0 || col < 0 || row > numRows() || col > numCols()) {
+        Tile tile;
+        if (row < 0 || col < 0 || row >= numRows() || col >= numCols()) {
             return false;
         }
+        tile = getTile(row, col);
         return tile.isWalkable();
     }
 
     public int numRows() {
-        return grid[0].length;
+        return grid.length;
     }
 
     public int numCols() {
-        return grid.length;
+        return grid[0].length;
     }
 
 }
