@@ -7,7 +7,7 @@ import java.awt.event.KeyEvent;
 
 /**
  * GameCourt
- *
+ * <p>
  * This class holds the primary game logic for how different objects interact
  * with one another. Take time to understand how the timer interacts with the
  * different methods and how it repaints the GUI on every tick().
@@ -16,14 +16,15 @@ public class DescendCourt extends JPanel {
 
     // the state of the game logic
     private Player square; // the Black Square, keyboard control
-    private Circle snitch; // the Golden Snitch, bounces
+//    private Circle snitch; // the Golden Snitch, bounces
 
-    private boolean playing = false; // whether the game is running
+    private DescendModel model;
+
     private final JLabel status; // Current status text, i.e. "Running..."
 
     // Game constants
-    public static final int COURT_WIDTH = 300;
-    public static final int COURT_HEIGHT = 300;
+    public static final int COURT_WIDTH = DescendModel.cols*DescendModel.tileSize;
+    public static final int COURT_HEIGHT = DescendModel.rows*DescendModel.tileSize;
     public static final int SQUARE_VELOCITY = 4;
 
     // Update interval for timer, in milliseconds
@@ -80,9 +81,10 @@ public class DescendCourt extends JPanel {
     public void reset() {
         square = new Player(COURT_WIDTH, COURT_HEIGHT, Color.BLACK);
         //poison = new Poison(COURT_WIDTH, COURT_HEIGHT);
-        snitch = new Circle(COURT_WIDTH, COURT_HEIGHT, Color.YELLOW);
+        //snitch = new Circle(COURT_WIDTH, COURT_HEIGHT, Color.YELLOW);
 
-        playing = true;
+        model = new DescendModel();
+
         status.setText("Running...");
 
         // Make sure that this component has the keyboard focus
@@ -94,35 +96,50 @@ public class DescendCourt extends JPanel {
      * triggers.
      */
     void tick() {
-        if (playing) {
-            // advance the square and snitch in their current direction.
-            square.move();
-            snitch.move();
+        // advance the square and snitch in their current direction.
+        square.move();
+        //snitch.move();
 
-            // make the snitch bounce off walls...
-            snitch.bounce(snitch.hitWall());
-            // ...and the mushroom
-            //snitch.bounce(snitch.hitObj(poison));
+        // make the snitch bounce off walls...
+        //snitch.bounce(snitch.hitWall());
+        // ...and the mushroom
+        //snitch.bounce(snitch.hitObj(poison));
 
-            // check for the game end conditions
+        // check for the game end conditions
 //            if (square.intersects(poison)) {
-//                playing = false;
 //                status.setText("You lose!");
 //            } else if (square.intersects(snitch)) {
-//                playing = false;
 //                status.setText("You win!");
 //            }
 
-            // update the display
-            repaint();
-        }
+        // update the display
+        repaint();
     }
 
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
+        for (int r = 0; r < model.numRows(); r++) {
+            for (int c = 0; c < model.numCols(); c++) {
+                Tile tile = model.getTile(r, c);
+                if (tile == Tile.FLOOR) {
+                    g.setColor(Color.LIGHT_GRAY);
+                }
+                if (tile == Tile.WALL) {
+                    g.setColor(Color.DARK_GRAY);
+                }
+                if (tile == Tile.STAIRS) {
+                    g.setColor(Color.MAGENTA);
+                }
+                if (tile == Tile.SAVE) {
+                    g.setColor(Color.WHITE);
+                }
+                g.fillRect(c * model.getTileSize(), r * model.getTileSize(),
+                        model.getTileSize(), model.getTileSize());
+            }
+        }
         square.draw(g);
-        snitch.draw(g);
+        //snitch.draw(g);
     }
 
     @Override
