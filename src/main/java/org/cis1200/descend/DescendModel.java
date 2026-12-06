@@ -2,6 +2,8 @@ package org.cis1200.descend;
 
 public class DescendModel {
 
+    private Player square; // the Black Square, keyboard control
+
     private Tile[][] grid;
     private Player player;
     public static final int ROWS = 30;
@@ -10,6 +12,8 @@ public class DescendModel {
 
 
     public DescendModel() {
+        square = new Player(COLS * TILE_SIZE, ROWS * TILE_SIZE, DescendCourt.PLAYER_COLOR);
+
         grid = new Tile[ROWS][COLS];
 
         for (int r = 0; r < ROWS; r++) {
@@ -52,6 +56,12 @@ public class DescendModel {
         return grid[0].length;
     }
 
+    public Player getPlayer(){
+        return square;
+    }
 
+    public void movePlayer(){
+        square.move();
+    }
 
 }

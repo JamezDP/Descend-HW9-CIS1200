@@ -15,7 +15,6 @@ import java.awt.event.KeyEvent;
 public class DescendCourt extends JPanel {
 
     // the state of the game logic
-    private Player square; // the Black Square, keyboard control
 //    private Circle snitch; // the Golden Snitch, bounces
 
     private DescendModel model;
@@ -61,20 +60,20 @@ public class DescendCourt extends JPanel {
             @Override
             public void keyPressed(KeyEvent e) {
                 if (e.getKeyCode() == KeyEvent.VK_LEFT) {
-                    square.setVx(-SQUARE_VELOCITY);
+                    model.getPlayer().setVx(-SQUARE_VELOCITY);
                 } else if (e.getKeyCode() == KeyEvent.VK_RIGHT) {
-                    square.setVx(SQUARE_VELOCITY);
+                    model.getPlayer().setVx(SQUARE_VELOCITY);
                 } else if (e.getKeyCode() == KeyEvent.VK_DOWN) {
-                    square.setVy(SQUARE_VELOCITY);
+                    model.getPlayer().setVy(SQUARE_VELOCITY);
                 } else if (e.getKeyCode() == KeyEvent.VK_UP) {
-                    square.setVy(-SQUARE_VELOCITY);
+                    model.getPlayer().setVy(-SQUARE_VELOCITY);
                 }
             }
 
             @Override
             public void keyReleased(KeyEvent e) {
-                square.setVx(0);
-                square.setVy(0);
+                model.getPlayer().setVx(0);
+                model.getPlayer().setVy(0);
             }
 
             // public void keyTyped(KeyEvent e) {}
@@ -90,7 +89,6 @@ public class DescendCourt extends JPanel {
         FLOOR_COLOR = new Color(192, 192, 192);
         WALL_COLOR = new Color(64, 64, 64);
 
-        square = new Player(COURT_WIDTH, COURT_HEIGHT, PLAYER_COLOR);
         //poison = new Poison(COURT_WIDTH, COURT_HEIGHT);
         //snitch = new Circle(COURT_WIDTH, COURT_HEIGHT, Color.YELLOW);
 
@@ -108,7 +106,7 @@ public class DescendCourt extends JPanel {
      */
     void tick() {
         // advance the square and snitch in their current direction.
-        square.move();
+        model.movePlayer();
         //snitch.move();
 
         // make the snitch bounce off walls...
@@ -117,11 +115,12 @@ public class DescendCourt extends JPanel {
         //snitch.bounce(snitch.hitObj(poison));
 
         // check for the game end conditions
-//            if (square.intersects(poison)) {
-//                status.setText("You lose!");
-//            } else if (square.intersects(snitch)) {
-//                status.setText("You win!");
-//            }
+//        if (GameState = GameState.LOSE) {
+//            status.setText("You lose!");
+//        }
+//        if (GameState == GameState.WIN) {
+//            status.setText("You win!");
+//        }
 
         // update the display
         repaint();
@@ -158,7 +157,7 @@ public class DescendCourt extends JPanel {
                         DescendModel.TILE_SIZE, DescendModel.TILE_SIZE);
             }
         }
-        square.draw(g);
+        model.getPlayer().draw(g);
         //snitch.draw(g);
     }
 
