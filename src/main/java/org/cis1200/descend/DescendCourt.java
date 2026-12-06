@@ -23,8 +23,8 @@ public class DescendCourt extends JPanel {
     private final JLabel status; // Current status text, i.e. "Running..."
 
     // Game constants
-    public static final int COURT_WIDTH = DescendModel.cols*DescendModel.tileSize;
-    public static final int COURT_HEIGHT = DescendModel.rows*DescendModel.tileSize;
+    public static final int COURT_WIDTH = DescendModel.COLS * DescendModel.TILE_SIZE;
+    public static final int COURT_HEIGHT = DescendModel.ROWS * DescendModel.TILE_SIZE;
     public static final int SQUARE_VELOCITY = 4;
 
     // Update interval for timer, in milliseconds
@@ -79,7 +79,7 @@ public class DescendCourt extends JPanel {
      * (Re-)set the game to its initial state.
      */
     public void reset() {
-        square = new Player(COURT_WIDTH, COURT_HEIGHT, Color.BLACK);
+        square = new Player(COURT_WIDTH, COURT_HEIGHT, Color.BLUE);
         //poison = new Poison(COURT_WIDTH, COURT_HEIGHT);
         //snitch = new Circle(COURT_WIDTH, COURT_HEIGHT, Color.YELLOW);
 
@@ -123,9 +123,11 @@ public class DescendCourt extends JPanel {
             for (int c = 0; c < model.numCols(); c++) {
                 Tile tile = model.getTile(r, c);
                 if (tile == Tile.FLOOR) {
-                    g.setColor(Color.LIGHT_GRAY);
+                    //g.setColor(Color.LIGHT_GRAY);
+                    g.setColor(Color.GRAY);
                 }
                 if (tile == Tile.WALL) {
+                    //g.setColor(Color.BLACK);
                     g.setColor(Color.DARK_GRAY);
                 }
                 if (tile == Tile.STAIRS) {
@@ -134,8 +136,8 @@ public class DescendCourt extends JPanel {
                 if (tile == Tile.SAVE) {
                     g.setColor(Color.WHITE);
                 }
-                g.fillRect(c * model.getTileSize(), r * model.getTileSize(),
-                        model.getTileSize(), model.getTileSize());
+                g.fillRect(c * DescendModel.TILE_SIZE, r * DescendModel.TILE_SIZE,
+                        DescendModel.TILE_SIZE, DescendModel.TILE_SIZE);
             }
         }
         square.draw(g);
