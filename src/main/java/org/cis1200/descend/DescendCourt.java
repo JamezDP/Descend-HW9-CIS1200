@@ -34,6 +34,8 @@ public class DescendCourt extends JPanel {
     public static final Color STAIRS_COLOR = new Color(100, 60, 12);
     public static final Color SAVE_COLOR = new Color(230, 200, 100);
     public static final Color PLAYER_COLOR = new Color(28, 28, 30);
+    public static Color FLOOR_COLOR;
+    public static Color WALL_COLOR;
 
 
     public DescendCourt(JLabel status) {
@@ -85,6 +87,9 @@ public class DescendCourt extends JPanel {
      * (Re-)set the game to its initial state.
      */
     public void reset() {
+        FLOOR_COLOR = new Color(192, 192, 192);
+        WALL_COLOR = new Color(64, 64, 64);
+
         square = new Player(COURT_WIDTH, COURT_HEIGHT, PLAYER_COLOR);
         //poison = new Poison(COURT_WIDTH, COURT_HEIGHT);
         //snitch = new Circle(COURT_WIDTH, COURT_HEIGHT, Color.YELLOW);
@@ -120,6 +125,13 @@ public class DescendCourt extends JPanel {
 
         // update the display
         repaint();
+    }
+
+    public void increaseLevel() {
+        FLOOR_COLOR = new Color(FLOOR_COLOR.getRed() - 8,
+                FLOOR_COLOR.getGreen() - 8, FLOOR_COLOR.getBlue() - 8);
+        WALL_COLOR = new Color(WALL_COLOR.getRed() - 8,
+                WALL_COLOR.getGreen() - 8, WALL_COLOR.getBlue() - 8);
     }
 
     @Override
