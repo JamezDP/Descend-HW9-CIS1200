@@ -4,11 +4,11 @@ import java.awt.*;
 
 public enum EnemyType {
 
-    NORMAL(15, 25, 3, Zombie.ZOMBIE_NORMAL),
-    FAST(8, 15, 4, Zombie.ZOMBIE_FAST),
-    SLOW(33, 45, 2, Zombie.ZOMBIE_SLOW),
-    SWIFT(12,55,4, Sweeper.SWEEPER_SWIFT),
-    STEADY(18,100,2, Sweeper.SWEEPER_STEADY);
+    NORMAL(15, 25, 2, Zombie.ZOMBIE_NORMAL),
+    FAST(8, 15, 3, Zombie.ZOMBIE_FAST),
+    SLOW(33, 45, 1, Zombie.ZOMBIE_SLOW),
+    SWIFT(12, 55, 4, Sweeper.SWEEPER_SWIFT),
+    STEADY(18, 100, 2, Sweeper.SWEEPER_STEADY);
 
     private final int attack;
     private final int hp;
@@ -38,4 +38,4 @@ public enum EnemyType {
         return color;
     }
 
-    }
+}

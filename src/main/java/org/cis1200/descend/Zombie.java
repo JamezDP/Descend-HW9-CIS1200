@@ -28,8 +28,17 @@ public class Zombie extends Enemy {
         Player player = model.getPlayer();
         int dx = player.getPx() - this.getPx();
         int dy = player.getPy() - this.getPy();
-
-
+        if (dx > speed) {
+            this.setVx(speed);
+        } else {
+            this.setVx(-speed);
+        }
+        if (dy > speed) {
+            this.setVy(speed);
+        } else {
+            this.setVy(-speed);
+        }
+        model.moveGameObj(this);
     }
 
 }

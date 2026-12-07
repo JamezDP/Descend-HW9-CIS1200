@@ -25,7 +25,6 @@ public class Sweeper extends Enemy {
     @Override
     public void update(DescendModel model) {
 
-
     }
 
 }
