@@ -15,7 +15,7 @@ import java.awt.event.KeyEvent;
 public class DescendCourt extends JPanel {
 
     // the state of the game logic
-//    private Circle snitch; // the Golden Snitch, bounces
+    // private Circle snitch; // the Golden Snitch, bounces
 
     private DescendModel model;
 
@@ -29,7 +29,7 @@ public class DescendCourt extends JPanel {
     // Update interval for timer, in milliseconds
     public static final int INTERVAL = 35;
 
-    //tile colors
+    // tile colors
     public static final Color STAIRS_COLOR = new Color(78, 59, 49);
     public static final Color SAVE_COLOR = new Color(230, 200, 100);
     private static final Color FLOOR_COLOR = new Color(160, 160, 160);
@@ -124,8 +124,8 @@ public class DescendCourt extends JPanel {
      */
     public void reset() {
 
-        //poison = new Poison(COURT_WIDTH, COURT_HEIGHT);
-        //snitch = new Circle(COURT_WIDTH, COURT_HEIGHT, Color.YELLOW);
+        // poison = new Poison(COURT_WIDTH, COURT_HEIGHT);
+        // snitch = new Circle(COURT_WIDTH, COURT_HEIGHT, Color.YELLOW);
 
         model = new DescendModel();
         rightHeld = false;
@@ -149,14 +149,14 @@ public class DescendCourt extends JPanel {
             model.movePlayer();
             model.updateEnemies();
         }
-        //snitch.move();
+        // snitch.move();
 
         // make the snitch bounce off walls...
-        //snitch.bounce(snitch.hitWall());
+        // snitch.bounce(snitch.hitWall());
         // ...and the mushroom
-        //snitch.bounce(snitch.hitObj(poison));
+        // snitch.bounce(snitch.hitObj(poison));
 
-        //check for the game end conditions
+        // check for the game end conditions
         GameState gameState = model.getGameState();
         if (gameState == GameState.LOSE) {
             status.setText("You lose!");
@@ -165,8 +165,11 @@ public class DescendCourt extends JPanel {
             status.setText("You win!");
         }
         if (gameState == GameState.PLAYING) {
-            status.setText("Floor " + model.getCurrentFloor() + "/" + DescendModel.TOTAL_FLOORS
-                    + "   |   HP " + model.getPlayer().getHP() + "/" + model.getPlayer().getMaxHP());
+            status.setText(
+                    "Floor " + model.getCurrentFloor() + "/" + DescendModel.TOTAL_FLOORS
+                            + "   |   HP " + model.getPlayer().getHP() + "/"
+                            + model.getPlayer().getMaxHP()
+            );
         }
 
         // update the display
@@ -197,15 +200,17 @@ public class DescendCourt extends JPanel {
                 if (tile == Tile.SAVE) {
                     g.setColor(SAVE_COLOR);
                 }
-                g.fillRect(c * DescendModel.TILE_SIZE, r * DescendModel.TILE_SIZE,
-                        DescendModel.TILE_SIZE, DescendModel.TILE_SIZE);
+                g.fillRect(
+                        c * DescendModel.TILE_SIZE, r * DescendModel.TILE_SIZE,
+                        DescendModel.TILE_SIZE, DescendModel.TILE_SIZE
+                );
             }
         }
         model.getPlayer().draw(g);
         for (Enemy e : model.getEnemies()) {
             e.draw(g);
         }
-        //snitch.draw(g);
+        // snitch.draw(g);
     }
 
     @Override

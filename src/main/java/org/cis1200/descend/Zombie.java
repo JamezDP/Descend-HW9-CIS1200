@@ -4,18 +4,17 @@ import java.awt.*;
 
 public class Zombie extends Enemy {
 
-    public final int speed;
-    public final Color color;
+    private final int speed;
+    private final Color color;
 
     public static final Color ZOMBIE_FAST = new Color(200, 0, 0);
     public static final Color ZOMBIE_NORMAL = new Color(120, 0, 0);
     public static final Color ZOMBIE_SLOW = new Color(60, 0, 0);
 
-
     public Zombie(int courtWidth, int courtHeight, int px, int py, ZombieType type) {
-        super(0, 0, px, py, courtWidth, courtHeight, type.hp, type.attack);
-        speed = type.speed;
-        color = type.color;
+        super(0, 0, px, py, courtWidth, courtHeight, type.getHP(), type.getAttack());
+        speed = type.getSpeed();
+        color = type.getColor();
     }
 
     @Override
@@ -28,6 +27,5 @@ public class Zombie extends Enemy {
     public void update(DescendModel model) {
 
     }
-
 
 }

@@ -8,7 +8,7 @@ public enum Tile {
 
     private final boolean walkable;
 
-    Tile(boolean walkable){
+    Tile(boolean walkable) {
         this.walkable = walkable;
     }
 

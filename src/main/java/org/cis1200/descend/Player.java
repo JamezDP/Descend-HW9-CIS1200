@@ -18,7 +18,7 @@ public class Player extends GameObj {
     private int hp = maxHP;
     private int hurtCooldown = 0;
     private int attackCooldown = 0;
-    private final int attackCooldownFrames = 10;
+    private static final int ATTACK_COOLDOWN_FRAMES = 10;
     private int attack = 10;
     private int attackRadius = 60;
 
@@ -58,7 +58,7 @@ public class Player extends GameObj {
         return maxHP;
     }
 
-    public int getAttackRadius(){
+    public int getAttackRadius() {
         return attackRadius;
     }
 
@@ -66,7 +66,7 @@ public class Player extends GameObj {
         return (hp <= 0);
     }
 
-    public void setHurtCooldown() {
+    public void updateHurtCooldown() {
         if (hurtCooldown > 0) {
             hurtCooldown--;
         }
@@ -79,7 +79,7 @@ public class Player extends GameObj {
     }
 
     public void setAttackCooldown() {
-        attackCooldown = attackCooldownFrames;
+        attackCooldown = ATTACK_COOLDOWN_FRAMES;
     }
 
     public boolean canAttack() {

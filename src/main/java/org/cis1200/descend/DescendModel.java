@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Random;
 import java.util.Collections;
 
-
 public class DescendModel {
 
     private Player square; // the Black Square, keyboard control
@@ -23,7 +22,6 @@ public class DescendModel {
     private final Random rand = new Random();
 
     private List<Enemy> enemies = new ArrayList<>();
-
 
     public DescendModel() {
         square = new Player(COLS * TILE_SIZE, ROWS * TILE_SIZE);
@@ -91,8 +89,12 @@ public class DescendModel {
         if (nextLevelType == LevelType.FIGHT) {
             baseGrid();
             grid[ROWS - 3][COLS - 3] = Tile.STAIRS;
-            enemies.add(new Zombie(COLS * TILE_SIZE, ROWS * TILE_SIZE,
-                    100, 100, ZombieType.NORMAL));
+            enemies.add(
+                    new Zombie(
+                            COLS * TILE_SIZE, ROWS * TILE_SIZE,
+                            100, 100, ZombieType.NORMAL
+                    )
+            );
         }
         if (nextLevelType == LevelType.REST) {
             baseGrid();
@@ -101,7 +103,6 @@ public class DescendModel {
 
         }
     }
-
 
     public Tile getTile(int row, int col) {
         return grid[row][col];
@@ -157,22 +158,26 @@ public class DescendModel {
     }
 
     public void movePlayer() {
-        //anticipate where player will move
+        // anticipate where player will move
         int nextX = square.getPx() + square.getVx();
         int nextY = square.getPy() + square.getVy();
-        //check to see if x or y can legally move
-        boolean checkX = isTraversable(nextX, square.getPy(),
-                square.getWidth(), square.getHeight());
+        // check to see if x or y can legally move
+        boolean checkX = isTraversable(
+                nextX, square.getPy(),
+                square.getWidth(), square.getHeight()
+        );
         if (checkX) {
             square.setPx(nextX);
         }
-        boolean checkY = isTraversable(square.getPx(), nextY,
-                square.getWidth(), square.getHeight());
+        boolean checkY = isTraversable(
+                square.getPx(), nextY,
+                square.getWidth(), square.getHeight()
+        );
         if (checkY) {
             square.setPy(nextY);
         }
 
-        //check if the center of the player is on STAIRS
+        // check if the center of the player is on STAIRS
         int centerCol = (square.getPx() + square.getWidth() / 2) / TILE_SIZE;
         int centerRow = (square.getPy() + square.getHeight() / 2) / TILE_SIZE;
         if (grid[centerRow][centerCol] == Tile.STAIRS) {
@@ -191,11 +196,11 @@ public class DescendModel {
                 square.takeDamage(current.getAttack());
             }
             if (current.isDead()) {
-                enemies.remove(current);
+                iter.remove();
             }
         }
 
-        square.setHurtCooldown();
+        square.updateHurtCooldown();
         square.updateAttackCooldown();
         if (square.isDead()) {
             gameState = GameState.LOSE;
@@ -217,14 +222,15 @@ public class DescendModel {
             square.setAttackCooldown();
             int attack = square.getAttack();
 
-            List<Enemy> inRange = getEnemiesInRange(square.getPx(),
-                    square.getPy(), square.getAttackRadius());
+            List<Enemy> inRange = getEnemiesInRange(
+                    square.getPx(),
+                    square.getPy(), square.getAttackRadius()
+            );
 
             for (Enemy e : inRange) {
                 e.takeDamage(attack);
             }
         }
     }
-
 
 }

@@ -5,9 +5,12 @@ public abstract class Enemy extends GameObj {
     private int hp;
     private final int attack;
 
-    //INIT_VEL_X, INIT_VEL_Y, INIT_POS_X, INIT_POS_Y, SIZE, SIZE, courtWidth, courtHeight
-    public Enemy(int vx, int vy, int px, int py,
-                 int courtWidth, int courtHeight, int hp, int attack) {
+    // INIT_VEL_X, INIT_VEL_Y, INIT_POS_X, INIT_POS_Y, SIZE, SIZE, courtWidth,
+    // courtHeight
+    public Enemy(
+            int vx, int vy, int px, int py,
+            int courtWidth, int courtHeight, int hp, int attack
+    ) {
 
         super(vx, vy, px, py, SIZE, SIZE, courtWidth, courtHeight);
         this.hp = hp;
