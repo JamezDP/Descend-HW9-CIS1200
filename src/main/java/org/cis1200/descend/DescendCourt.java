@@ -30,9 +30,9 @@ public class DescendCourt extends JPanel {
     public static final int INTERVAL = 35;
 
     //tile colors
-    public static final Color STAIRS_COLOR = new Color(100, 60, 12);
+    public static final Color STAIRS_COLOR = new Color(78, 59, 49);
     public static final Color SAVE_COLOR = new Color(230, 200, 100);
-    private static final Color FLOOR_COLOR = new Color(192, 192, 192);
+    private static final Color FLOOR_COLOR = new Color(160, 160, 160);
     private static final Color WALL_COLOR = new Color(64, 64, 64);
 
     private boolean rightHeld = false;
@@ -171,7 +171,7 @@ public class DescendCourt extends JPanel {
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
-        
+
         int wallRGB = WALL_COLOR.getRed() - model.getCurrentFloor() * 4;
         Color wall = new Color(wallRGB, wallRGB, wallRGB);
         int floorRGB = FLOOR_COLOR.getRed() - model.getCurrentFloor() * 16;
