@@ -114,13 +114,16 @@ public class DescendCourt extends JPanel {
         // ...and the mushroom
         //snitch.bounce(snitch.hitObj(poison));
 
-        // check for the game end conditions
-//        if (GameState = GameState.LOSE) {
-//            status.setText("You lose!");
-//        }
-//        if (GameState == GameState.WIN) {
-//            status.setText("You win!");
-//        }
+        //check for the game end conditions
+        if (model.gameState == GameState.LOSE) {
+            status.setText("You lose!");
+        }
+        if (model.gameState == GameState.WIN) {
+            status.setText("You win!");
+        }
+        if (model.gameState == GameState.PLAYING) {
+            status.setText("Floor " + model.getCurrentFloor() + "/" + model.getTotalFloors());
+        }
 
         // update the display
         repaint();

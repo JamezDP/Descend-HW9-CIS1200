@@ -3,12 +3,14 @@ package org.cis1200.descend;
 public class DescendModel {
 
     private Player square; // the Black Square, keyboard control
-
     private Tile[][] grid;
-    private Player player;
+    private int currentFloor;
+    public GameState gameState;
+
     public static final int ROWS = 30;
     public static final int COLS = 40;
     public static final int TILE_SIZE = 20;
+    private final int totalFloors = 5;
 
 
     public DescendModel() {
@@ -32,7 +34,8 @@ public class DescendModel {
         grid[ROWS - 2][COLS - 2] = Tile.STAIRS;
         grid[1][COLS - 2] = Tile.SAVE;
 
-
+        gameState = GameState.PLAYING;
+        currentFloor = 0;
     }
 
     public Tile getTile(int row, int col) {
@@ -60,6 +63,14 @@ public class DescendModel {
         return square;
     }
 
+    public int getCurrentFloor() {
+        return currentFloor;
+    }
+
+    public int getTotalFloors() {
+        return totalFloors;
+    }
+
     public boolean isStandable(int x, int y, int width, int height) {
         int leftCol = x / TILE_SIZE;
         int rightCol = (x + width - 1) / TILE_SIZE;
@@ -78,14 +89,30 @@ public class DescendModel {
         int nextY = square.getPy() + square.getVy();
         //check to see if x or y can legally move
         boolean checkX = isStandable(nextX, square.getPy(), square.getWidth(), square.getHeight());
-        boolean checkY = isStandable(square.getPx(), nextY, square.getWidth(), square.getHeight());
-
         if (checkX) {
             square.setPx(nextX);
         }
+        boolean checkY = isStandable(square.getPx(), nextY, square.getWidth(), square.getHeight());
         if (checkY) {
             square.setPy(nextY);
         }
+
+        //check if the center of the player is on STAIRS
+        int centerCol = (square.getPx() + square.getWidth() / 2) / TILE_SIZE;
+        int centerRow = (square.getPy() + square.getHeight() / 2) / TILE_SIZE;
+        if (grid[centerRow][centerCol] == Tile.STAIRS) {
+            nextFloor();
+        }
+
+    }
+
+    public void nextFloor() {
+        currentFloor++;
+        if (currentFloor > totalFloors) {
+            gameState = GameState.WIN;
+        }
+
+
     }
 
 }
