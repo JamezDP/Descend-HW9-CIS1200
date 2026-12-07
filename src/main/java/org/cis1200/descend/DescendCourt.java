@@ -32,8 +32,8 @@ public class DescendCourt extends JPanel {
     //tile colors
     public static final Color STAIRS_COLOR = new Color(100, 60, 12);
     public static final Color SAVE_COLOR = new Color(230, 200, 100);
-    private static Color FLOOR_COLOR;
-    private static Color WALL_COLOR;
+    private static final Color FLOOR_COLOR = new Color(192, 192, 192);
+    private static final Color WALL_COLOR = new Color(64, 64, 64);
 
     private boolean rightHeld = false;
     private boolean leftHeld = false;
@@ -120,8 +120,6 @@ public class DescendCourt extends JPanel {
      * (Re-)set the game to its initial state.
      */
     public void reset() {
-        FLOOR_COLOR = new Color(192, 192, 192);
-        WALL_COLOR = new Color(64, 64, 64);
 
         //poison = new Poison(COURT_WIDTH, COURT_HEIGHT);
         //snitch = new Circle(COURT_WIDTH, COURT_HEIGHT, Color.YELLOW);
@@ -173,19 +171,19 @@ public class DescendCourt extends JPanel {
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
+        
+        int wallRGB = WALL_COLOR.getRed() - model.getCurrentFloor() * 4;
+        Color wall = new Color(wallRGB, wallRGB, wallRGB);
+        int floorRGB = FLOOR_COLOR.getRed() - model.getCurrentFloor() * 16;
+        Color floor = new Color(floorRGB, floorRGB, floorRGB);
+
         for (int r = 0; r < model.numRows(); r++) {
             for (int c = 0; c < model.numCols(); c++) {
                 Tile tile = model.getTile(r, c);
                 if (tile == Tile.FLOOR) {
-                    Color floor = new Color(FLOOR_COLOR.getRed() - model.getCurrentFloor() * 16,
-                            FLOOR_COLOR.getGreen() - model.getCurrentFloor() * 16,
-                            FLOOR_COLOR.getBlue() - model.getCurrentFloor() * 16);
                     g.setColor(floor);
                 }
                 if (tile == Tile.WALL) {
-                    Color wall = new Color(WALL_COLOR.getRed() - model.getCurrentFloor() * 4,
-                            WALL_COLOR.getGreen() - model.getCurrentFloor() * 4,
-                            WALL_COLOR.getBlue() - model.getCurrentFloor() * 4);
                     g.setColor(wall);
                 }
                 if (tile == Tile.STAIRS) {

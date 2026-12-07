@@ -1,6 +1,5 @@
 package org.cis1200.descend;
 
-import org.cis1200.mushroom.Square;
 import org.junit.jupiter.api.*;
 
 import java.awt.*;
@@ -10,8 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class DescendTest {
 
     @Test
-    public void WalkableInBounds() {
-        Square square = new Square(200, 200, Color.white);
+    public void walkableInBounds() {
         DescendModel model = new DescendModel();
 
         for (int r = 0; r < model.numRows(); r++) {

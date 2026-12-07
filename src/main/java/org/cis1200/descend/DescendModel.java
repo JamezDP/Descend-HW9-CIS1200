@@ -1,18 +1,22 @@
 package org.cis1200.descend;
 
+import java.util.Random;
+
+
 public class DescendModel {
 
     private Player square; // the Black Square, keyboard control
     private Tile[][] grid;
     private int currentFloor;
     private GameState gameState;
-    private LevelType nextLevel;
+    private LevelType nextLevelType;
 
     public static final int ROWS = 30;
     public static final int COLS = 40;
     public static final int TILE_SIZE = 20;
     public static final int TOTAL_FLOORS = 5;
 
+    private final Random rand = new Random();
 
     public DescendModel() {
         square = new Player(COLS * TILE_SIZE, ROWS * TILE_SIZE);
@@ -28,27 +32,27 @@ public class DescendModel {
         currentFloor++;
         if (currentFloor > TOTAL_FLOORS) {
             gameState = GameState.WIN;
+            return;
         }
-        getNextLevel(currentFloor);
+        checkNextLevel(currentFloor);
         buildGrid();
 
     }
 
-    public LevelType getNextLevel(int upcomingFloor) {
+    public void checkNextLevel(int upcomingFloor) {
         if (upcomingFloor == 0) {
-            nextLevel = LevelType.START;
+            nextLevelType = LevelType.START;
         } else if (upcomingFloor == 1) {
-            nextLevel = LevelType.FIGHT;
+            nextLevelType = LevelType.FIGHT;
         } else if (upcomingFloor == 2) {
-            nextLevel = LevelType.REST;
+            nextLevelType = LevelType.REST;
         } else if (upcomingFloor == 3) {
-            nextLevel = LevelType.FIGHT;
+            nextLevelType = LevelType.FIGHT;
         } else if (upcomingFloor == 4) {
-            nextLevel = LevelType.REST;
+            nextLevelType = LevelType.REST;
         } else if (upcomingFloor == 5) {
-            nextLevel = LevelType.FIGHT;
+            nextLevelType = LevelType.FIGHT;
         }
-        return nextLevel;
     }
 
     public void baseGrid() {
@@ -65,8 +69,7 @@ public class DescendModel {
     }
 
     public void buildGrid() {
-        boolean hasStairs = false;
-        if (nextLevel == LevelType.START) {
+        if (nextLevelType == LevelType.START) {
             baseGrid();
             for (int r = 0; r < ROWS; r++) {
                 for (int c = 0; c < COLS; c++) {
@@ -76,27 +79,19 @@ public class DescendModel {
                 }
             }
             grid[ROWS / 2][COLS / 2 + 3] = Tile.STAIRS;
-            hasStairs = true;
         }
-        if (nextLevel == LevelType.FIGHT) {
+        if (nextLevelType == LevelType.FIGHT) {
             baseGrid();
             grid[ROWS - 3][COLS - 3] = Tile.STAIRS;
-            hasStairs = true;
         }
-        if (nextLevel == LevelType.REST) {
+        if (nextLevelType == LevelType.REST) {
             baseGrid();
-            for (int r = 0; r < ROWS; r++) {
-                for (int c = 0; c < COLS; c++) {
-                    if (!hasStairs && grid[r][c] != Tile.WALL && grid[r][c] != Tile.STAIRS && Math.random() > 0.95) {
-                        grid[r][c] = Tile.STAIRS;
-                        hasStairs = true;
-                    }
-                }
-            }
+            grid[rand.nextInt(24) + 5][rand.nextInt(36) + 2] = Tile.STAIRS;
+            grid[rand.nextInt(6) + 2][rand.nextInt(20) + 10] = Tile.SAVE;
 
         }
-
     }
+
 
     public Tile getTile(int row, int col) {
         return grid[row][col];
@@ -127,8 +122,8 @@ public class DescendModel {
         return gameState;
     }
 
-    public LevelType getNextLevel() {
-        return nextLevel;
+    public LevelType getNextLevelType() {
+        return nextLevelType;
     }
 
     public int getCurrentFloor() {
