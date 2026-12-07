@@ -23,6 +23,9 @@ public class DescendModel {
 
     private List<Enemy> enemies = new ArrayList<>();
 
+    private EnemyType[] zombies = {EnemyType.ZOMBIE_NORMAL, EnemyType.ZOMBIE_FAST, EnemyType.ZOMBIE_SLOW};
+
+
     public DescendModel() {
         square = new Player(COLS * TILE_SIZE, ROWS * TILE_SIZE);
         grid = new Tile[ROWS][COLS];
@@ -89,12 +92,33 @@ public class DescendModel {
         if (nextLevelType == LevelType.FIGHT) {
             baseGrid();
             grid[ROWS - 3][COLS - 3] = Tile.STAIRS;
-            enemies.add(
-                    new Zombie(
-                            COLS * TILE_SIZE, ROWS * TILE_SIZE,
-                            100, 100, EnemyType.NORMAL
-                    )
-            );
+            for (int i = 1; i <= currentFloor; i++) {
+                int row = rand.nextInt(ROWS - 2) + 1;
+                int col = rand.nextInt(COLS - 2) + 1;
+
+                while (!unobstructed(row, col)) {
+                    row = rand.nextInt(ROWS - 2) + 1;
+                    col = rand.nextInt(COLS - 2) + 1;
+                }
+                if (i < 3) {
+                    enemies.add(
+                            new Zombie(
+                                    COLS * TILE_SIZE, ROWS * TILE_SIZE,
+                                    col * TILE_SIZE, row * TILE_SIZE, EnemyType.ZOMBIE_NORMAL
+                            )
+                    );
+                }
+                else {
+                    int zombieIndex = rand.nextInt(zombies.length);
+                    enemies.add(
+                            new Zombie(
+                                    COLS * TILE_SIZE, ROWS * TILE_SIZE,
+                                    col * TILE_SIZE, row * TILE_SIZE, zombies[zombieIndex]
+                            )
+                    );
+                }
+
+            }
         }
         if (nextLevelType == LevelType.REST) {
             baseGrid();
@@ -102,6 +126,27 @@ public class DescendModel {
             grid[rand.nextInt(6) + 2][rand.nextInt(20) + 10] = Tile.SAVE;
 
         }
+    }
+
+    public boolean unobstructed(int row, int col) {
+        int playerX = square.getPx() / TILE_SIZE;
+        int playerY = square.getPy() / TILE_SIZE;
+        int spawnX = col / TILE_SIZE;
+        int spawnY = row / TILE_SIZE;
+        if (Math.abs(playerX - spawnX) <= 5 && Math.abs(playerY - spawnY) <= 5) {
+            return false;
+        }
+
+        for (int r = row - 1; r <= row + 1; r++) {
+            for (int c = col - 1; c <= col + 1; c++) {
+                boolean obstructed = (grid[r][c] == Tile.WALL ||
+                        grid[r][c] == Tile.STAIRS || grid[r][c] == Tile.SAVE);
+                if (obstructed) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     public Tile getTile(int row, int col) {
@@ -188,6 +233,7 @@ public class DescendModel {
         if (checkY) {
             gameObj.setPy(nextY);
         }
+        //returns boolean so Sweeper knows if it has to turn around when it hits a wall
         return (checkX && checkY);
     }
 
