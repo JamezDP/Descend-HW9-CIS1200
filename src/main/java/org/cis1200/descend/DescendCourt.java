@@ -4,7 +4,6 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
-import java.util.List;
 
 /**
  * GameCourt
@@ -145,6 +144,7 @@ public class DescendCourt extends JPanel {
         // advance the square and snitch in their current direction.
         if (model.getGameState() == GameState.PLAYING) {
             model.movePlayer();
+            model.updateEnemies();
         }
         //snitch.move();
 
@@ -198,7 +198,7 @@ public class DescendCourt extends JPanel {
             }
         }
         model.getPlayer().draw(g);
-        for (Enemy e : model.getEnemies()){
+        for (Enemy e : model.getEnemies()) {
             e.draw(g);
         }
         //snitch.draw(g);

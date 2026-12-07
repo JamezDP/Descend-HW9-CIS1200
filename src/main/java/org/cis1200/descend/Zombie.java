@@ -19,17 +19,15 @@ public class Zombie extends Enemy {
     }
 
     @Override
-    public void draw(Graphics g){
+    public void draw(Graphics g) {
         g.setColor(color);
         g.fillOval(this.getPx(), this.getPy(), this.getWidth(), this.getHeight());
     }
 
     @Override
-    public void update(DescendModel model){
+    public void update(DescendModel model) {
 
     }
-
-
 
 
 }

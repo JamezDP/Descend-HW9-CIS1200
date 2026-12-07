@@ -1,8 +1,10 @@
 package org.cis1200.descend;
 
+import java.util.Iterator;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.Collections;
 
 
 public class DescendModel {
@@ -94,7 +96,7 @@ public class DescendModel {
         }
         if (nextLevelType == LevelType.REST) {
             baseGrid();
-            grid[rand.nextInt(24) + 5][rand.nextInt(36) + 2] = Tile.STAIRS;
+            grid[rand.nextInt(20) + 9][rand.nextInt(36) + 2] = Tile.STAIRS;
             grid[rand.nextInt(6) + 2][rand.nextInt(20) + 10] = Tile.SAVE;
 
         }
@@ -126,8 +128,8 @@ public class DescendModel {
         return square;
     }
 
-    public List<Enemy> getEnemies(){
-        return enemies;
+    public List<Enemy> getEnemies() {
+        return Collections.unmodifiableList(enemies);
     }
 
     public GameState getGameState() {
@@ -176,5 +178,30 @@ public class DescendModel {
         }
 
     }
+
+    public void updateEnemies() {
+        Iterator<Enemy> iter = enemies.iterator();
+        Enemy current;
+        while (iter.hasNext()) {
+            current = iter.next();
+            current.update(this);
+            if (square.intersects(current)) {
+                square.takeDamage(current.getAttack());
+            }
+            if (current.isDead()) {
+                enemies.remove(current);
+            }
+        }
+
+        square.setHurtCooldown();
+        if (square.isDead()) {
+            gameState = GameState.LOSE;
+        }
+    }
+
+    public void playerAttack() {
+
+    }
+
 
 }

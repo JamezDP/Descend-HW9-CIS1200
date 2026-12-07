@@ -4,9 +4,9 @@ import java.awt.*;
 
 public enum ZombieType {
 
-    NORMAL(15, 25, 3, Zombie.ZOMBIE_NORMAL),
-    FAST(10, 15, 6, Zombie.ZOMBIE_FAST),
-    SLOW(25, 50, 2, Zombie.ZOMBIE_SLOW);
+    NORMAL(20, 25, 3, Zombie.ZOMBIE_NORMAL),
+    FAST(15, 15, 6, Zombie.ZOMBIE_FAST),
+    SLOW(33, 45, 2, Zombie.ZOMBIE_SLOW);
 
     public final int attack;
     public final int hp;

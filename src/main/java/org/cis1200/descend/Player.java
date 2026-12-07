@@ -13,6 +13,12 @@ public class Player extends GameObj {
     public static final int INIT_VEL_X = 0;
     public static final int INIT_VEL_Y = 0;
 
+    public static int maxHP = 100;
+    public static int immunityFrames = 20;
+    private int hp = maxHP;
+    private int hurtCooldown = 0;
+    public int attack = 10;
+
     public static final Color PLAYER_COLOR = new Color(28, 28, 30);
 
     /**
@@ -29,4 +35,30 @@ public class Player extends GameObj {
         g.setColor(PLAYER_COLOR);
         g.fillRect(this.getPx(), this.getPy(), this.getWidth(), this.getHeight());
     }
+
+    public void takeDamage(int damageTaken) {
+        if (hurtCooldown == 0) {
+            hp -= damageTaken;
+            hurtCooldown = immunityFrames;
+        }
+    }
+
+    public int getAttack() {
+        return attack;
+    }
+    
+    public boolean isDead() {
+        return (hp <= 0);
+    }
+
+    public boolean isInvincible() {
+        return (hurtCooldown > 0);
+    }
+
+    public void setHurtCooldown() {
+        if (hurtCooldown > 0) {
+            hurtCooldown--;
+        }
+    }
+
 }
