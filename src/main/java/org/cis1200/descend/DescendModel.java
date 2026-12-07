@@ -5,13 +5,13 @@ public class DescendModel {
     private Player square; // the Black Square, keyboard control
     private Tile[][] grid;
     private int currentFloor;
-    public GameState gameState;
-    public LevelType nextLevel;
+    private GameState gameState;
+    private LevelType nextLevel;
 
     public static final int ROWS = 30;
     public static final int COLS = 40;
     public static final int TILE_SIZE = 20;
-    private final int totalFloors = 5;
+    private static final int TOTALFLOORS = 5;
 
 
     public DescendModel() {
@@ -26,7 +26,7 @@ public class DescendModel {
 
     public void nextFloor() {
         currentFloor++;
-        if (currentFloor > totalFloors) {
+        if (currentFloor > TOTALFLOORS) {
             gameState = GameState.WIN;
         }
         getNextLevel(currentFloor);
@@ -122,12 +122,16 @@ public class DescendModel {
         return square;
     }
 
-    public int getCurrentFloor() {
-        return currentFloor;
+    public GameState getGameState() {
+        return gameState;
     }
 
-    public int getTotalFloors() {
-        return totalFloors;
+    public LevelType getNextLevel() {
+        return nextLevel;
+    }
+
+    public int getCurrentFloor() {
+        return currentFloor;
     }
 
     public boolean isTraversable(int x, int y, int width, int height) {

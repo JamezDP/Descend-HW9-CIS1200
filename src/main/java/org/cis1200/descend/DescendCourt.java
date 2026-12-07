@@ -155,13 +155,14 @@ public class DescendCourt extends JPanel {
         //snitch.bounce(snitch.hitObj(poison));
 
         //check for the game end conditions
-        if (model.gameState == GameState.LOSE) {
+        GameState gameState = model.getGameState();
+        if (gameState == GameState.LOSE) {
             status.setText("You lose!");
         }
-        if (model.gameState == GameState.WIN) {
+        if (gameState == GameState.WIN) {
             status.setText("You win!");
         }
-        if (model.gameState == GameState.PLAYING) {
+        if (gameState == GameState.PLAYING) {
             status.setText("Floor " + model.getCurrentFloor() + "/" + model.getTotalFloors());
         }
 
