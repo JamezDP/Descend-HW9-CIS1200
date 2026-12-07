@@ -6,6 +6,7 @@ public class DescendModel {
     private Tile[][] grid;
     private int currentFloor;
     public GameState gameState;
+    public LevelType nextLevel;
 
     public static final int ROWS = 30;
     public static final int COLS = 40;
@@ -16,6 +17,14 @@ public class DescendModel {
     public DescendModel() {
         square = new Player(COLS * TILE_SIZE, ROWS * TILE_SIZE);
 
+        buildGrid(0);
+
+        nextLevel = LevelType.START;
+        gameState = GameState.PLAYING;
+        currentFloor = 0;
+    }
+
+    public void buildGrid(int upcomingFloor) {
         grid = new Tile[ROWS][COLS];
 
         for (int r = 0; r < ROWS; r++) {
@@ -26,16 +35,55 @@ public class DescendModel {
                 } else {
                     grid[r][c] = Tile.FLOOR;
                 }
-                if (r > 10 && r < 14 && c > 10 && c < 15) {
+                if ((r > 18 || r < 12) || (c < 14 || c > 24)) {
                     grid[r][c] = Tile.WALL;
                 }
             }
         }
-        grid[ROWS - 2][COLS - 2] = Tile.STAIRS;
-        grid[1][COLS - 2] = Tile.SAVE;
+        grid[ROWS / 2][COLS / 2 + 3] = Tile.STAIRS;
+    }
 
-        gameState = GameState.PLAYING;
-        currentFloor = 0;
+    public void nextFloor() {
+        currentFloor++;
+        if (currentFloor > totalFloors) {
+            gameState = GameState.WIN;
+        }
+        getNextLevel(currentFloor);
+        if (nextLevel == LevelType.FIGHT) {
+
+        }
+        if (nextLevel == LevelType.REST) {
+
+        }
+        if (nextLevel == LevelType.START) {
+
+        }
+        if (nextLevel == LevelType.VICTORY) {
+
+        }
+
+    }
+
+    public LevelType getNextLevel(int upcomingFloor) {
+        if (upcomingFloor == 0) {
+            nextLevel = LevelType.START;
+        }
+        if (upcomingFloor == 1) {
+            nextLevel = LevelType.FIGHT;
+        } else if (upcomingFloor == 2) {
+            nextLevel = LevelType.REST;
+        } else if (upcomingFloor == 3) {
+            nextLevel = LevelType.FIGHT;
+        } else if (upcomingFloor == 4) {
+            nextLevel = LevelType.REST;
+        } else if (upcomingFloor == 5) {
+            nextLevel = LevelType.FIGHT;
+        } else if (upcomingFloor == 6) {
+            nextLevel = LevelType.VICTORY;
+        } else {
+            nextLevel = LevelType.OTHER;
+        }
+        return nextLevel;
     }
 
     public Tile getTile(int row, int col) {
@@ -71,7 +119,7 @@ public class DescendModel {
         return totalFloors;
     }
 
-    public boolean isStandable(int x, int y, int width, int height) {
+    public boolean isTraversable(int x, int y, int width, int height) {
         int leftCol = x / TILE_SIZE;
         int rightCol = (x + width - 1) / TILE_SIZE;
         int topRow = y / TILE_SIZE;
@@ -88,11 +136,11 @@ public class DescendModel {
         int nextX = square.getPx() + square.getVx();
         int nextY = square.getPy() + square.getVy();
         //check to see if x or y can legally move
-        boolean checkX = isStandable(nextX, square.getPy(), square.getWidth(), square.getHeight());
+        boolean checkX = isTraversable(nextX, square.getPy(), square.getWidth(), square.getHeight());
         if (checkX) {
             square.setPx(nextX);
         }
-        boolean checkY = isStandable(square.getPx(), nextY, square.getWidth(), square.getHeight());
+        boolean checkY = isTraversable(square.getPx(), nextY, square.getWidth(), square.getHeight());
         if (checkY) {
             square.setPy(nextY);
         }
@@ -103,15 +151,6 @@ public class DescendModel {
         if (grid[centerRow][centerCol] == Tile.STAIRS) {
             nextFloor();
         }
-
-    }
-
-    public void nextFloor() {
-        currentFloor++;
-        if (currentFloor > totalFloors) {
-            gameState = GameState.WIN;
-        }
-
 
     }
 

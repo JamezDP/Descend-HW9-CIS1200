@@ -36,6 +36,11 @@ public class DescendCourt extends JPanel {
     public static Color FLOOR_COLOR;
     public static Color WALL_COLOR;
 
+    private boolean rightHeld = false;
+    private boolean leftHeld = false;
+    private boolean upHeld = false;
+    private boolean downHeld = false;
+
 
     public DescendCourt(JLabel status) {
         // creates border around the court area, JComponent method
@@ -61,19 +66,54 @@ public class DescendCourt extends JPanel {
             public void keyPressed(KeyEvent e) {
                 if (e.getKeyCode() == KeyEvent.VK_LEFT) {
                     model.getPlayer().setVx(-SQUARE_VELOCITY);
+                    leftHeld = true;
                 } else if (e.getKeyCode() == KeyEvent.VK_RIGHT) {
                     model.getPlayer().setVx(SQUARE_VELOCITY);
+                    rightHeld = true;
                 } else if (e.getKeyCode() == KeyEvent.VK_DOWN) {
                     model.getPlayer().setVy(SQUARE_VELOCITY);
+                    downHeld = true;
                 } else if (e.getKeyCode() == KeyEvent.VK_UP) {
                     model.getPlayer().setVy(-SQUARE_VELOCITY);
+                    upHeld = true;
                 }
             }
 
             @Override
             public void keyReleased(KeyEvent e) {
-                model.getPlayer().setVx(0);
-                model.getPlayer().setVy(0);
+                if (e.getKeyCode() == KeyEvent.VK_LEFT) {
+                    leftHeld = false;
+                    if (!rightHeld) {
+                        model.getPlayer().setVx(0);
+                    }
+                    else {
+                        model.getPlayer().setVx(SQUARE_VELOCITY);
+                    }
+                } else if (e.getKeyCode() == KeyEvent.VK_RIGHT) {
+                    rightHeld = false;
+                    if (!leftHeld) {
+                        model.getPlayer().setVx(0);
+                    }
+                    else {
+                        model.getPlayer().setVx(-SQUARE_VELOCITY);
+                    }
+                } else if (e.getKeyCode() == KeyEvent.VK_DOWN) {
+                    downHeld = false;
+                    if (!upHeld) {
+                        model.getPlayer().setVy(0);
+                    }
+                    else {
+                        model.getPlayer().setVy(SQUARE_VELOCITY);
+                    }
+                } else if (e.getKeyCode() == KeyEvent.VK_UP) {
+                    upHeld = false;
+                    if (!downHeld) {
+                        model.getPlayer().setVy(0);
+                    }
+                    else {
+                        model.getPlayer().setVy(-SQUARE_VELOCITY);
+                    }
+                }
             }
 
             // public void keyTyped(KeyEvent e) {}

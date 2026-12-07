@@ -8,8 +8,8 @@ import java.awt.*;
  */
 public class Player extends GameObj {
     public static final int SIZE = 16;
-    public static final int INIT_POS_X = 40;
-    public static final int INIT_POS_Y = 40;
+    public static final int INIT_POS_X = 300;
+    public static final int INIT_POS_Y = 300;
     public static final int INIT_VEL_X = 0;
     public static final int INIT_VEL_Y = 0;
 
