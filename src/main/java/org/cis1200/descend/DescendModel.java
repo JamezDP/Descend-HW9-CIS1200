@@ -92,7 +92,7 @@ public class DescendModel {
             enemies.add(
                     new Zombie(
                             COLS * TILE_SIZE, ROWS * TILE_SIZE,
-                            100, 100, ZombieType.NORMAL
+                            100, 100, EnemyType.NORMAL
                     )
             );
         }

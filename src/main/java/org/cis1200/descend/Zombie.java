@@ -11,7 +11,7 @@ public class Zombie extends Enemy {
     public static final Color ZOMBIE_NORMAL = new Color(120, 0, 0);
     public static final Color ZOMBIE_SLOW = new Color(60, 0, 0);
 
-    public Zombie(int courtWidth, int courtHeight, int px, int py, ZombieType type) {
+    public Zombie(int courtWidth, int courtHeight, int px, int py, EnemyType type) {
         super(0, 0, px, py, courtWidth, courtHeight, type.getHP(), type.getAttack());
         speed = type.getSpeed();
         color = type.getColor();
@@ -25,6 +25,10 @@ public class Zombie extends Enemy {
 
     @Override
     public void update(DescendModel model) {
+        Player player = model.getPlayer();
+        int dx = player.getPx() - this.getPx();
+        int dy = player.getPy() - this.getPy();
+
 
     }
 
