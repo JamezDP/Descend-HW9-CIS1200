@@ -74,7 +74,10 @@ public class DescendCourt extends JPanel {
                 } else if (e.getKeyCode() == KeyEvent.VK_UP) {
                     model.getPlayer().setVy(-SQUARE_VELOCITY);
                     upHeld = true;
+                } else if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+                    model.playerAttack();
                 }
+
             }
 
             @Override
@@ -162,7 +165,8 @@ public class DescendCourt extends JPanel {
             status.setText("You win!");
         }
         if (gameState == GameState.PLAYING) {
-            status.setText("Floor " + model.getCurrentFloor() + "/" + DescendModel.TOTAL_FLOORS);
+            status.setText("Floor " + model.getCurrentFloor() + "/" + DescendModel.TOTAL_FLOORS
+                    + "   |   HP " + model.getPlayer().getHP() + "/" + model.getPlayer().getMaxHP());
         }
 
         // update the display

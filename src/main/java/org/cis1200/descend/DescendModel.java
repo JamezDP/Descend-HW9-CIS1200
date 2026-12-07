@@ -161,11 +161,13 @@ public class DescendModel {
         int nextX = square.getPx() + square.getVx();
         int nextY = square.getPy() + square.getVy();
         //check to see if x or y can legally move
-        boolean checkX = isTraversable(nextX, square.getPy(), square.getWidth(), square.getHeight());
+        boolean checkX = isTraversable(nextX, square.getPy(),
+                square.getWidth(), square.getHeight());
         if (checkX) {
             square.setPx(nextX);
         }
-        boolean checkY = isTraversable(square.getPx(), nextY, square.getWidth(), square.getHeight());
+        boolean checkY = isTraversable(square.getPx(), nextY,
+                square.getWidth(), square.getHeight());
         if (checkY) {
             square.setPy(nextY);
         }
@@ -194,13 +196,34 @@ public class DescendModel {
         }
 
         square.setHurtCooldown();
+        square.updateAttackCooldown();
         if (square.isDead()) {
             gameState = GameState.LOSE;
         }
     }
 
-    public void playerAttack() {
+    public List<Enemy> getEnemiesInRange(int px, int py, int radius) {
+        List<Enemy> inRange = new ArrayList<>();
+        for (Enemy e : enemies) {
+            if (Math.abs(e.getPx() - px) < radius && Math.abs(e.getPy() - py) < radius) {
+                inRange.add(e);
+            }
+        }
+        return inRange;
+    }
 
+    public void playerAttack() {
+        if (square.canAttack()) {
+            square.setAttackCooldown();
+            int attack = square.getAttack();
+
+            List<Enemy> inRange = getEnemiesInRange(square.getPx(),
+                    square.getPy(), square.getAttackRadius());
+
+            for (Enemy e : inRange) {
+                e.takeDamage(attack);
+            }
+        }
     }
 
 

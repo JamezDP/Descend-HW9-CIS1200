@@ -13,11 +13,14 @@ public class Player extends GameObj {
     public static final int INIT_VEL_X = 0;
     public static final int INIT_VEL_Y = 0;
 
-    public static int maxHP = 100;
-    public static int immunityFrames = 20;
+    private int maxHP = 100;
+    private int immunityFrames = 15;
     private int hp = maxHP;
     private int hurtCooldown = 0;
-    public int attack = 10;
+    private int attackCooldown = 0;
+    private final int attackCooldownFrames = 10;
+    private int attack = 10;
+    private int attackRadius = 60;
 
     public static final Color PLAYER_COLOR = new Color(28, 28, 30);
 
@@ -46,19 +49,41 @@ public class Player extends GameObj {
     public int getAttack() {
         return attack;
     }
-    
-    public boolean isDead() {
-        return (hp <= 0);
+
+    public int getHP() {
+        return hp;
     }
 
-    public boolean isInvincible() {
-        return (hurtCooldown > 0);
+    public int getMaxHP() {
+        return maxHP;
+    }
+
+    public int getAttackRadius(){
+        return attackRadius;
+    }
+
+    public boolean isDead() {
+        return (hp <= 0);
     }
 
     public void setHurtCooldown() {
         if (hurtCooldown > 0) {
             hurtCooldown--;
         }
+    }
+
+    public void updateAttackCooldown() {
+        if (attackCooldown > 0) {
+            attackCooldown--;
+        }
+    }
+
+    public void setAttackCooldown() {
+        attackCooldown = attackCooldownFrames;
+    }
+
+    public boolean canAttack() {
+        return (attackCooldown == 0);
     }
 
 }
