@@ -1,5 +1,7 @@
 package org.cis1200.descend;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 
@@ -18,6 +20,9 @@ public class DescendModel {
 
     private final Random rand = new Random();
 
+    private List<Enemy> enemies = new ArrayList<>();
+
+
     public DescendModel() {
         square = new Player(COLS * TILE_SIZE, ROWS * TILE_SIZE);
         grid = new Tile[ROWS][COLS];
@@ -30,6 +35,7 @@ public class DescendModel {
 
     public void nextFloor() {
         currentFloor++;
+        enemies.clear();
         if (currentFloor > TOTAL_FLOORS) {
             gameState = GameState.WIN;
             return;
@@ -83,6 +89,8 @@ public class DescendModel {
         if (nextLevelType == LevelType.FIGHT) {
             baseGrid();
             grid[ROWS - 3][COLS - 3] = Tile.STAIRS;
+            enemies.add(new Zombie(COLS * TILE_SIZE, ROWS * TILE_SIZE,
+                    100, 100, ZombieType.NORMAL));
         }
         if (nextLevelType == LevelType.REST) {
             baseGrid();
@@ -116,6 +124,10 @@ public class DescendModel {
 
     public Player getPlayer() {
         return square;
+    }
+
+    public List<Enemy> getEnemies(){
+        return enemies;
     }
 
     public GameState getGameState() {

@@ -4,20 +4,32 @@ import java.awt.*;
 
 public class Zombie extends Enemy {
 
-    public static final int INIT_POS_X = 300;
-    public static final int INIT_POS_Y = 300;
-    public static final int INIT_VEL_X = 0;
-    public static final int INIT_VEL_Y = 0;
+    public final int speed;
+    public final Color color;
 
-    public static final Color PLAYER_COLOR = new Color(140, 0, 0);
+    public static final Color ZOMBIE_FAST = new Color(200, 0, 0);
+    public static final Color ZOMBIE_NORMAL = new Color(120, 0, 0);
+    public static final Color ZOMBIE_SLOW = new Color(60, 0, 0);
 
-    public Zombie(int courtWidth, int courtHeight) {
-        super(INIT_VEL_X, INIT_VEL_Y, INIT_POS_X, INIT_POS_Y, courtWidth, courtHeight);
+
+    public Zombie(int courtWidth, int courtHeight, int px, int py, ZombieType type) {
+        super(0, 0, px, py, courtWidth, courtHeight, type.hp, type.attack);
+        speed = type.speed;
+        color = type.color;
     }
 
+    @Override
     public void draw(Graphics g){
+        g.setColor(color);
+        g.fillOval(this.getPx(), this.getPy(), this.getWidth(), this.getHeight());
+    }
+
+    @Override
+    public void update(DescendModel model){
 
     }
+
+
 
 
 }

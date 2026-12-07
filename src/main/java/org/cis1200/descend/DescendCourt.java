@@ -4,6 +4,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.util.List;
 
 /**
  * GameCourt
@@ -33,7 +34,7 @@ public class DescendCourt extends JPanel {
     public static final Color STAIRS_COLOR = new Color(78, 59, 49);
     public static final Color SAVE_COLOR = new Color(230, 200, 100);
     private static final Color FLOOR_COLOR = new Color(160, 160, 160);
-    private static final Color WALL_COLOR = new Color(64, 64, 64);
+    private static final Color WALL_COLOR = new Color(60, 60, 60);
 
     private boolean rightHeld = false;
     private boolean leftHeld = false;
@@ -197,6 +198,9 @@ public class DescendCourt extends JPanel {
             }
         }
         model.getPlayer().draw(g);
+        for (Enemy e : model.getEnemies()){
+            e.draw(g);
+        }
         //snitch.draw(g);
     }
 
