@@ -158,24 +158,7 @@ public class DescendModel {
     }
 
     public void movePlayer() {
-        // anticipate where player will move
-        int nextX = square.getPx() + square.getVx();
-        int nextY = square.getPy() + square.getVy();
-        // check to see if x or y can legally move
-        boolean checkX = isTraversable(
-                nextX, square.getPy(),
-                square.getWidth(), square.getHeight()
-        );
-        if (checkX) {
-            square.setPx(nextX);
-        }
-        boolean checkY = isTraversable(
-                square.getPx(), nextY,
-                square.getWidth(), square.getHeight()
-        );
-        if (checkY) {
-            square.setPy(nextY);
-        }
+        moveGameObj(square);
 
         // check if the center of the player is on STAIRS
         int centerCol = (square.getPx() + square.getWidth() / 2) / TILE_SIZE;
@@ -184,6 +167,28 @@ public class DescendModel {
             nextFloor();
         }
 
+    }
+
+    public boolean moveGameObj(GameObj gameObj) {
+        // anticipate where the gameObj will move
+        int nextX = gameObj.getPx() + gameObj.getVx();
+        int nextY = gameObj.getPy() + gameObj.getVy();
+        // check to see if x or y can legally move
+        boolean checkX = isTraversable(
+                nextX, gameObj.getPy(),
+                gameObj.getWidth(), gameObj.getHeight()
+        );
+        if (checkX) {
+            gameObj.setPx(nextX);
+        }
+        boolean checkY = isTraversable(
+                gameObj.getPx(), nextY,
+                gameObj.getWidth(), gameObj.getHeight()
+        );
+        if (checkY) {
+            gameObj.setPy(nextY);
+        }
+        return (checkX && checkY);
     }
 
     public void updateEnemies() {
