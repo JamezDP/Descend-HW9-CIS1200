@@ -32,15 +32,13 @@ public class DescendCourt extends JPanel {
     //tile colors
     public static final Color STAIRS_COLOR = new Color(100, 60, 12);
     public static final Color SAVE_COLOR = new Color(230, 200, 100);
-    public static final Color PLAYER_COLOR = new Color(28, 28, 30);
-    public static Color FLOOR_COLOR;
-    public static Color WALL_COLOR;
+    private static Color FLOOR_COLOR;
+    private static Color WALL_COLOR;
 
     private boolean rightHeld = false;
     private boolean leftHeld = false;
     private boolean upHeld = false;
     private boolean downHeld = false;
-
 
     public DescendCourt(JLabel status) {
         // creates border around the court area, JComponent method
@@ -85,33 +83,29 @@ public class DescendCourt extends JPanel {
                     leftHeld = false;
                     if (!rightHeld) {
                         model.getPlayer().setVx(0);
-                    }
-                    else {
+                    } else {
                         model.getPlayer().setVx(SQUARE_VELOCITY);
                     }
                 } else if (e.getKeyCode() == KeyEvent.VK_RIGHT) {
                     rightHeld = false;
                     if (!leftHeld) {
                         model.getPlayer().setVx(0);
-                    }
-                    else {
+                    } else {
                         model.getPlayer().setVx(-SQUARE_VELOCITY);
                     }
                 } else if (e.getKeyCode() == KeyEvent.VK_DOWN) {
                     downHeld = false;
                     if (!upHeld) {
                         model.getPlayer().setVy(0);
-                    }
-                    else {
-                        model.getPlayer().setVy(SQUARE_VELOCITY);
+                    } else {
+                        model.getPlayer().setVy(-SQUARE_VELOCITY);
                     }
                 } else if (e.getKeyCode() == KeyEvent.VK_UP) {
                     upHeld = false;
                     if (!downHeld) {
                         model.getPlayer().setVy(0);
-                    }
-                    else {
-                        model.getPlayer().setVy(-SQUARE_VELOCITY);
+                    } else {
+                        model.getPlayer().setVy(SQUARE_VELOCITY);
                     }
                 }
             }
@@ -133,6 +127,10 @@ public class DescendCourt extends JPanel {
         //snitch = new Circle(COURT_WIDTH, COURT_HEIGHT, Color.YELLOW);
 
         model = new DescendModel();
+        rightHeld = false;
+        leftHeld = false;
+        upHeld = false;
+        downHeld = false;
 
         status.setText("Running...");
 
@@ -146,7 +144,9 @@ public class DescendCourt extends JPanel {
      */
     void tick() {
         // advance the square and snitch in their current direction.
-        model.movePlayer();
+        if (model.getGameState() == GameState.PLAYING) {
+            model.movePlayer();
+        }
         //snitch.move();
 
         // make the snitch bounce off walls...
@@ -163,18 +163,11 @@ public class DescendCourt extends JPanel {
             status.setText("You win!");
         }
         if (gameState == GameState.PLAYING) {
-            status.setText("Floor " + model.getCurrentFloor() + "/" + model.getTotalFloors());
+            status.setText("Floor " + model.getCurrentFloor() + "/" + DescendModel.TOTAL_FLOORS);
         }
 
         // update the display
         repaint();
-    }
-
-    public void increaseLevel() {
-        FLOOR_COLOR = new Color(FLOOR_COLOR.getRed() - 8,
-                FLOOR_COLOR.getGreen() - 8, FLOOR_COLOR.getBlue() - 8);
-        WALL_COLOR = new Color(WALL_COLOR.getRed() - 8,
-                WALL_COLOR.getGreen() - 8, WALL_COLOR.getBlue() - 8);
     }
 
     @Override
@@ -184,12 +177,16 @@ public class DescendCourt extends JPanel {
             for (int c = 0; c < model.numCols(); c++) {
                 Tile tile = model.getTile(r, c);
                 if (tile == Tile.FLOOR) {
-                    //g.setColor(Color.LIGHT_GRAY);
-                    g.setColor(Color.GRAY);
+                    Color floor = new Color(FLOOR_COLOR.getRed() - model.getCurrentFloor() * 16,
+                            FLOOR_COLOR.getGreen() - model.getCurrentFloor() * 16,
+                            FLOOR_COLOR.getBlue() - model.getCurrentFloor() * 16);
+                    g.setColor(floor);
                 }
                 if (tile == Tile.WALL) {
-                    //g.setColor(Color.BLACK);
-                    g.setColor(Color.DARK_GRAY);
+                    Color wall = new Color(WALL_COLOR.getRed() - model.getCurrentFloor() * 4,
+                            WALL_COLOR.getGreen() - model.getCurrentFloor() * 4,
+                            WALL_COLOR.getBlue() - model.getCurrentFloor() * 4);
+                    g.setColor(wall);
                 }
                 if (tile == Tile.STAIRS) {
                     g.setColor(STAIRS_COLOR);

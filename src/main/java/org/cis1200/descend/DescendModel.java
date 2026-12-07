@@ -11,7 +11,7 @@ public class DescendModel {
     public static final int ROWS = 30;
     public static final int COLS = 40;
     public static final int TILE_SIZE = 20;
-    private static final int TOTALFLOORS = 5;
+    public static final int TOTAL_FLOORS = 5;
 
 
     public DescendModel() {
@@ -26,7 +26,7 @@ public class DescendModel {
 
     public void nextFloor() {
         currentFloor++;
-        if (currentFloor > TOTALFLOORS) {
+        if (currentFloor > TOTAL_FLOORS) {
             gameState = GameState.WIN;
         }
         getNextLevel(currentFloor);
@@ -47,52 +47,53 @@ public class DescendModel {
             nextLevel = LevelType.REST;
         } else if (upcomingFloor == 5) {
             nextLevel = LevelType.FIGHT;
-        } else if (gameState == GameState.WIN) {
-            nextLevel = LevelType.VICTORY;
-        } else {
-            nextLevel = LevelType.OTHER;
         }
         return nextLevel;
     }
 
+    public void baseGrid() {
+        for (int r = 0; r < ROWS; r++) {
+            for (int c = 0; c < COLS; c++) {
+                if (r == 0 || c == 0 || r == ROWS - 1 || c == COLS - 1) {
+                    grid[r][c] = Tile.WALL;
+
+                } else {
+                    grid[r][c] = Tile.FLOOR;
+                }
+            }
+        }
+    }
+
     public void buildGrid() {
+        boolean hasStairs = false;
         if (nextLevel == LevelType.START) {
+            baseGrid();
             for (int r = 0; r < ROWS; r++) {
                 for (int c = 0; c < COLS; c++) {
-                    if (r == 0 || c == 0 || r == ROWS - 1 || c == COLS - 1) {
-                        grid[r][c] = Tile.WALL;
-
-                    } else {
-                        grid[r][c] = Tile.FLOOR;
-                    }
                     if ((r > 18 || r < 12) || (c < 14 || c > 24)) {
                         grid[r][c] = Tile.WALL;
                     }
                 }
             }
             grid[ROWS / 2][COLS / 2 + 3] = Tile.STAIRS;
+            hasStairs = true;
         }
         if (nextLevel == LevelType.FIGHT) {
-
+            baseGrid();
+            grid[ROWS - 3][COLS - 3] = Tile.STAIRS;
+            hasStairs = true;
         }
         if (nextLevel == LevelType.REST) {
-
-        }
-        if (nextLevel == LevelType.VICTORY) {
-
-        }
-        if (nextLevel == LevelType.OTHER) {
+            baseGrid();
             for (int r = 0; r < ROWS; r++) {
                 for (int c = 0; c < COLS; c++) {
-                    if (r == 0 || c == 0 || r == ROWS - 1 || c == COLS - 1) {
-                        grid[r][c] = Tile.WALL;
-
-                    } else {
-                        grid[r][c] = Tile.FLOOR;
+                    if (!hasStairs && grid[r][c] != Tile.WALL && grid[r][c] != Tile.STAIRS && Math.random() > 0.95) {
+                        grid[r][c] = Tile.STAIRS;
+                        hasStairs = true;
                     }
                 }
             }
-            grid[ROWS - 2][COLS - 2] = Tile.STAIRS;
+
         }
 
     }

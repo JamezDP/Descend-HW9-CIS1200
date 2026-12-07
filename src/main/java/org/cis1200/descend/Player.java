@@ -13,7 +13,7 @@ public class Player extends GameObj {
     public static final int INIT_VEL_X = 0;
     public static final int INIT_VEL_Y = 0;
 
-    private final Color color = DescendCourt.PLAYER_COLOR;
+    public static final Color PLAYER_COLOR = new Color(28, 28, 30);
 
     /**
      * Note that, because we don't need to do anything special when constructing
@@ -26,7 +26,7 @@ public class Player extends GameObj {
 
     @Override
     public void draw(Graphics g) {
-        g.setColor(this.color);
+        g.setColor(PLAYER_COLOR);
         g.fillRect(this.getPx(), this.getPy(), this.getWidth(), this.getHeight());
     }
 }
