@@ -349,7 +349,7 @@ public class DescendModel {
 
         line = readOneLine(bufferedReader);
         temp = Integer.parseInt(line);
-        if (temp < 0 || temp > player.getMaxHP()) {
+        if (temp <= 0 || temp > player.getMaxHP()) {
             throw new IllegalArgumentException("HP out of bounds");
         }
         player.setHP(temp);
@@ -373,7 +373,7 @@ public class DescendModel {
 
         }
 
-        if (isTraversable(player.getPx(), player.getPy(), COLS * TILE_SIZE, ROWS * TILE_SIZE)) {
+        if (!isTraversable(player.getPx(), player.getPy(), player.getWidth(), player.getHeight())) {
             throw new IllegalArgumentException("Position out of bounds");
         }
 
