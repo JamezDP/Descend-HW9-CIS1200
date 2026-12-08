@@ -22,7 +22,7 @@ public class Player extends GameObj {
     private int attack = 10;
     private int attackRadius = 60;
 
-    public static final Color PLAYER_COLOR = new Color(28, 28, 30);
+    public static final Color PLAYER_COLOR = new Color(28, 36, 32);
 
     /**
      * Note that, because we don't need to do anything special when constructing

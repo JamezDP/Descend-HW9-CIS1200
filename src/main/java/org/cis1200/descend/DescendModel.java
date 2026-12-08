@@ -23,10 +23,10 @@ public class DescendModel {
 
     private List<Enemy> enemies = new ArrayList<>();
 
-    private static final EnemyType[] ZOMBIE_TYPES = {EnemyType.ZOMBIE_FAST,
-            EnemyType.ZOMBIE_SLOW, EnemyType.ZOMBIE_NORMAL};
-    private static final EnemyType[] SWEEPER_TYPES = {EnemyType.SWEEPER_STEADY,
-            EnemyType.SWEEPER_SWIFT};
+    private static final EnemyType[] ZOMBIE_TYPES = { EnemyType.ZOMBIE_FAST,
+        EnemyType.ZOMBIE_SLOW, EnemyType.ZOMBIE_NORMAL };
+    private static final EnemyType[] SWEEPER_TYPES = { EnemyType.SWEEPER_STEADY,
+        EnemyType.SWEEPER_SWIFT };
 
     public DescendModel() {
         player = new Player(COLS * TILE_SIZE, ROWS * TILE_SIZE);
@@ -275,11 +275,11 @@ public class DescendModel {
         while (iter.hasNext()) {
             current = iter.next();
             current.update(this);
-            if (player.intersects(current)) {
-                player.takeDamage(current.getAttack());
-            }
             if (current.isDead()) {
                 iter.remove();
+            }
+            if (player.intersects(current)) {
+                player.takeDamage(current.getAttack());
             }
         }
 
@@ -319,6 +319,5 @@ public class DescendModel {
     void addEnemy(Enemy e) {
         enemies.add(e);
     }
-
 
 }
