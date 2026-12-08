@@ -1,7 +1,6 @@
 package org.cis1200.descend;
 
 import java.io.*;
-import java.nio.Buffer;
 import java.util.Iterator;
 import java.util.ArrayList;
 import java.util.List;
@@ -26,10 +25,10 @@ public class DescendModel {
 
     private List<Enemy> enemies = new ArrayList<>();
 
-    private static final EnemyType[] ZOMBIE_TYPES = {EnemyType.ZOMBIE_FAST,
-            EnemyType.ZOMBIE_SLOW, EnemyType.ZOMBIE_NORMAL};
-    private static final EnemyType[] SWEEPER_TYPES = {EnemyType.SWEEPER_STEADY,
-            EnemyType.SWEEPER_SWIFT};
+    private static final EnemyType[] ZOMBIE_TYPES = { EnemyType.ZOMBIE_FAST,
+        EnemyType.ZOMBIE_SLOW, EnemyType.ZOMBIE_NORMAL };
+    private static final EnemyType[] SWEEPER_TYPES = { EnemyType.SWEEPER_STEADY,
+        EnemyType.SWEEPER_SWIFT };
 
     public DescendModel() {
         player = new Player(COLS * TILE_SIZE, ROWS * TILE_SIZE);
@@ -367,7 +366,7 @@ public class DescendModel {
             if (line.length() != COLS) {
                 throw new IllegalArgumentException("Illegal Grid");
             }
-            for (int col = 0; col < COLS; col ++) {
+            for (int col = 0; col < COLS; col++) {
                 grid[row][col] = Tile.getTileFromChar(line.charAt(col));
             }
 

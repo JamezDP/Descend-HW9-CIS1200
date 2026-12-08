@@ -49,7 +49,24 @@ public class RunDescend implements Runnable {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setVisible(true);
 
+        String instructions = "DESCEND\n" +
+                "The goal is to descend 10 floors, " +
+                "which become darker and deadlier as you go.\n\n" +
+                "CONTROLS:\n" +
+                "Arrow Keys: Control your movement.\n" +
+                "Space: Attacks nearby enemies.\n\n" +
+                "Yellow tiles heal and save. " +
+                "Brown tiles are staircases.\n" +
+                "'Load' restores your last save, 'Restart' starts over.\n" +
+                "Zombies (red) chase you, Sweepers (purple) patrol.\n" +
+                "If your HP reaches 0, you lose.";
+
         // Start game
         court.reset();
+
+        JOptionPane.showMessageDialog(
+                frame, instructions, "How to Play", JOptionPane.INFORMATION_MESSAGE
+        );
+
     }
 }

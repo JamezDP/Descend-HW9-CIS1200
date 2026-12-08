@@ -140,8 +140,10 @@ public class DescendCourt extends JPanel {
         try (FileReader reader = new FileReader("files/save.txt")) {
             model = new DescendModel(reader);
         } catch (IOException | IllegalArgumentException e) {
-            JOptionPane.showMessageDialog(this, "Couldn't load: " + e.getMessage(),
-                    "Load Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(
+                    this, "Couldn't load: " + e.getMessage(),
+                    "Load Error", JOptionPane.ERROR_MESSAGE
+            );
         }
 
         rightHeld = false;
@@ -151,7 +153,6 @@ public class DescendCourt extends JPanel {
 
         requestFocusInWindow();
     }
-
 
     /**
      * This method is called every time the timer defined in the constructor
@@ -167,8 +168,10 @@ public class DescendCourt extends JPanel {
                 try (FileWriter w = new FileWriter("files/save.txt")) {
                     model.saveGame(w);
                 } catch (IOException e) {
-                    JOptionPane.showMessageDialog(this, "Couldn't save: " + e.getMessage(),
-                            "Saving Error", JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog(
+                            this, "Couldn't save: " + e.getMessage(),
+                            "Saving Error", JOptionPane.ERROR_MESSAGE
+                    );
                 }
             }
         }
