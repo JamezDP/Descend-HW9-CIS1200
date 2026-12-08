@@ -17,14 +17,17 @@ public class DescendModel {
     public static final int ROWS = 30;
     public static final int COLS = 40;
     public static final int TILE_SIZE = 20;
-    public static final int TOTAL_FLOORS = 5;
+    public static final int TOTAL_FLOORS = 10;
 
     private final Random rand = new Random();
 
     private List<Enemy> enemies = new ArrayList<>();
 
-    private static final EnemyType[] STRONGER_ZOMBIES = { EnemyType.ZOMBIE_FAST,
-        EnemyType.ZOMBIE_SLOW };
+    private static final EnemyType[] STRONGER_ZOMBIES = {EnemyType.ZOMBIE_FAST,
+            EnemyType.ZOMBIE_SLOW};
+    private static final EnemyType[] SWEEPER_TYPES = {EnemyType.SWEEPER_STEADY,
+            EnemyType.SWEEPER_SWIFT};
+
 
     public DescendModel() {
         player = new Player(COLS * TILE_SIZE, ROWS * TILE_SIZE);
@@ -51,16 +54,10 @@ public class DescendModel {
     public void setLevelType(int upcomingFloor) {
         if (upcomingFloor == 0) {
             currentLevelType = LevelType.START;
-        } else if (upcomingFloor == 1) {
+        } else if (upcomingFloor % 2 != 0) {
             currentLevelType = LevelType.FIGHT;
-        } else if (upcomingFloor == 2) {
+        } else if (upcomingFloor % 2 == 0) {
             currentLevelType = LevelType.REST;
-        } else if (upcomingFloor == 3) {
-            currentLevelType = LevelType.FIGHT;
-        } else if (upcomingFloor == 4) {
-            currentLevelType = LevelType.REST;
-        } else if (upcomingFloor == 5) {
-            currentLevelType = LevelType.FIGHT;
         }
     }
 
@@ -118,6 +115,23 @@ public class DescendModel {
                 }
 
             }
+            for (int i = 1; i < currentFloor; i++) {
+                int row = rand.nextInt(ROWS - 2) + 1;
+                int col = rand.nextInt(COLS - 2) + 1;
+
+                while (!unobstructed(row, col)) {
+                    row = rand.nextInt(ROWS - 2) + 1;
+                    col = rand.nextInt(COLS - 2) + 1;
+                }
+                int sweeperIndex = rand.nextInt(SWEEPER_TYPES.length);
+                enemies.add(
+                        new Sweeper(
+                                COLS * TILE_SIZE, ROWS * TILE_SIZE,
+                                col * TILE_SIZE, row * TILE_SIZE, SWEEPER_TYPES[sweeperIndex]
+                        )
+                );
+            }
+
         }
         if (currentLevelType == LevelType.REST) {
             baseGrid();
