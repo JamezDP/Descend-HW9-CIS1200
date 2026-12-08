@@ -1,6 +1,7 @@
 package org.cis1200.descend;
 
 import java.io.*;
+import java.nio.Buffer;
 import java.util.Iterator;
 import java.util.ArrayList;
 import java.util.List;
@@ -86,6 +87,7 @@ public class DescendModel {
                     }
                 }
             }
+            grid[ROWS / 2][COLS / 2 - 1] = Tile.SAVE;
             grid[ROWS / 2][COLS / 2 + 3] = Tile.STAIRS;
         }
         if (currentLevelType == LevelType.FIGHT) {
@@ -151,14 +153,7 @@ public class DescendModel {
                 col = rand.nextInt(36) + 2;
             }
             grid[row][col] = Tile.STAIRS;
-
-            row = rand.nextInt(6) + 2;
-            col = rand.nextInt(20) + 10;
-            while (!unobstructed(row, col)) {
-                row = rand.nextInt(6) + 2;
-                col = rand.nextInt(20) + 10;
-            }
-            grid[row][col] = Tile.SAVE;
+            grid[3][20] = Tile.SAVE;
 
         }
     }
@@ -326,12 +321,70 @@ public class DescendModel {
     void addEnemy(Enemy e) {
         enemies.add(e);
     }
+
     public boolean getSaveAttempt() {
         return saveAttempt;
     }
 
     public void endSaveAttempt() {
         saveAttempt = false;
+    }
+
+    DescendModel(Reader r) throws IOException {
+        player = new Player(COLS * TILE_SIZE, ROWS * TILE_SIZE);
+        grid = new Tile[ROWS][COLS];
+        gameState = GameState.PLAYING;
+
+        BufferedReader bufferedReader = new BufferedReader(r);
+        String line;
+        int temp;
+
+        line = readOneLine(bufferedReader);
+        temp = Integer.parseInt(line);
+        if (temp < 0 || temp > TOTAL_FLOORS) {
+            throw new IllegalArgumentException("Floor out of bounds");
+        }
+        currentFloor = temp;
+        setLevelType(currentFloor);
+
+        line = readOneLine(bufferedReader);
+        temp = Integer.parseInt(line);
+        if (temp < 0 || temp > player.getMaxHP()) {
+            throw new IllegalArgumentException("HP out of bounds");
+        }
+        player.setHP(temp);
+
+        line = readOneLine(bufferedReader);
+        temp = Integer.parseInt(line);
+        player.setPx(temp);
+
+        line = readOneLine(bufferedReader);
+        temp = Integer.parseInt(line);
+        player.setPy(temp);
+
+        for (int row = 0; row < ROWS; row++) {
+            line = readOneLine(bufferedReader);
+            if (line.length() != COLS) {
+                throw new IllegalArgumentException("Illegal Grid");
+            }
+            for (int col = 0; col < COLS; col ++) {
+                grid[row][col] = Tile.getTileFromChar(line.charAt(col));
+            }
+
+        }
+
+        if (isTraversable(player.getPx(), player.getPy(), COLS * TILE_SIZE, ROWS * TILE_SIZE)) {
+            throw new IllegalArgumentException("Position out of bounds");
+        }
+
+    }
+
+    private String readOneLine(BufferedReader bufferedReader) throws IOException {
+        String line = bufferedReader.readLine();
+        if (line == null) {
+            throw new IllegalArgumentException("Save file ended early");
+        }
+        return line;
     }
 
     public void saveGame(Writer w) throws IOException {

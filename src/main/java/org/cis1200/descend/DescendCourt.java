@@ -4,6 +4,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 
@@ -122,8 +123,8 @@ public class DescendCourt extends JPanel {
      * (Re-)set the game to its initial state.
      */
     public void reset() {
-
         model = new DescendModel();
+
         rightHeld = false;
         leftHeld = false;
         upHeld = false;
@@ -134,6 +135,23 @@ public class DescendCourt extends JPanel {
         // Make sure that this component has the keyboard focus
         requestFocusInWindow();
     }
+
+    public void load() {
+        try (FileReader reader = new FileReader("files/save.txt")) {
+            model = new DescendModel(reader);
+        } catch (IOException | IllegalArgumentException e) {
+            JOptionPane.showMessageDialog(this, "Couldn't load: " + e.getMessage(),
+                    "Load Error", JOptionPane.ERROR_MESSAGE);
+        }
+
+        rightHeld = false;
+        leftHeld = false;
+        upHeld = false;
+        downHeld = false;
+
+        requestFocusInWindow();
+    }
+
 
     /**
      * This method is called every time the timer defined in the constructor
@@ -149,7 +167,8 @@ public class DescendCourt extends JPanel {
                 try (FileWriter w = new FileWriter("files/save.txt")) {
                     model.saveGame(w);
                 } catch (IOException e) {
-                    JOptionPane.showMessageDialog(this, "Saving Error");
+                    JOptionPane.showMessageDialog(this, "Couldn't save: " + e.getMessage(),
+                            "Saving Error", JOptionPane.ERROR_MESSAGE);
                 }
             }
         }
