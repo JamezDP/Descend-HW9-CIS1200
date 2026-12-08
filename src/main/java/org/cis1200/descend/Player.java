@@ -54,6 +54,14 @@ public class Player extends GameObj {
         return hp;
     }
 
+    public void heal() {
+        this.hp = maxHP;
+    }
+
+    public void setHP(int hp) {
+        this.hp = hp;
+    }
+
     public int getMaxHP() {
         return maxHP;
     }

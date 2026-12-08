@@ -1,5 +1,6 @@
 package org.cis1200.descend;
 
+import java.io.*;
 import java.util.Iterator;
 import java.util.ArrayList;
 import java.util.List;
@@ -13,6 +14,7 @@ public class DescendModel {
     private int currentFloor;
     private GameState gameState;
     private LevelType currentLevelType;
+    private boolean saveAttempt = false;
 
     public static final int ROWS = 30;
     public static final int COLS = 40;
@@ -23,10 +25,10 @@ public class DescendModel {
 
     private List<Enemy> enemies = new ArrayList<>();
 
-    private static final EnemyType[] ZOMBIE_TYPES = { EnemyType.ZOMBIE_FAST,
-        EnemyType.ZOMBIE_SLOW, EnemyType.ZOMBIE_NORMAL };
-    private static final EnemyType[] SWEEPER_TYPES = { EnemyType.SWEEPER_STEADY,
-        EnemyType.SWEEPER_SWIFT };
+    private static final EnemyType[] ZOMBIE_TYPES = {EnemyType.ZOMBIE_FAST,
+            EnemyType.ZOMBIE_SLOW, EnemyType.ZOMBIE_NORMAL};
+    private static final EnemyType[] SWEEPER_TYPES = {EnemyType.SWEEPER_STEADY,
+            EnemyType.SWEEPER_SWIFT};
 
     public DescendModel() {
         player = new Player(COLS * TILE_SIZE, ROWS * TILE_SIZE);
@@ -243,6 +245,11 @@ public class DescendModel {
         if (grid[centerRow][centerCol] == Tile.STAIRS) {
             nextFloor();
         }
+        if (grid[centerRow][centerCol] == Tile.SAVE) {
+            player.heal();
+            saveAttempt = true;
+            grid[centerRow][centerCol] = Tile.FLOOR;
+        }
 
     }
 
@@ -318,6 +325,31 @@ public class DescendModel {
 
     void addEnemy(Enemy e) {
         enemies.add(e);
+    }
+    public boolean getSaveAttempt() {
+        return saveAttempt;
+    }
+
+    public void endSaveAttempt() {
+        saveAttempt = false;
+    }
+
+    public void saveGame(Writer w) throws IOException {
+        PrintWriter out = new PrintWriter(w);
+
+        out.println(currentFloor);
+        out.println(player.getHP());
+        out.println(player.getPx());
+        out.println(player.getPy());
+
+        for (int r = 0; r < numRows(); r++) {
+            StringBuilder line = new StringBuilder();
+            for (int c = 0; c < numCols(); c++) {
+                line.append(grid[r][c].getCharacter());
+            }
+            out.println(line.toString());
+        }
+        out.flush();
     }
 
 }

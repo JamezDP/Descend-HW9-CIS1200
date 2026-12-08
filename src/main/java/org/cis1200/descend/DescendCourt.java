@@ -4,6 +4,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.io.FileWriter;
+import java.io.IOException;
 
 /**
  * GameCourt
@@ -13,9 +15,6 @@ import java.awt.event.KeyEvent;
  * different methods and how it repaints the GUI on every tick().
  */
 public class DescendCourt extends JPanel {
-
-    // the state of the game logic
-    // private Circle snitch; // the Golden Snitch, bounces
 
     private DescendModel model;
 
@@ -124,9 +123,6 @@ public class DescendCourt extends JPanel {
      */
     public void reset() {
 
-        // poison = new Poison(COURT_WIDTH, COURT_HEIGHT);
-        // snitch = new Circle(COURT_WIDTH, COURT_HEIGHT, Color.YELLOW);
-
         model = new DescendModel();
         rightHeld = false;
         leftHeld = false;
@@ -148,13 +144,15 @@ public class DescendCourt extends JPanel {
         if (model.getGameState() == GameState.PLAYING) {
             model.movePlayer();
             model.updateEnemies();
+            if (model.getSaveAttempt()) {
+                model.endSaveAttempt();
+                try (FileWriter w = new FileWriter("files/save.txt")) {
+                    model.saveGame(w);
+                } catch (IOException e) {
+                    JOptionPane.showMessageDialog(this, "Saving Error");
+                }
+            }
         }
-        // snitch.move();
-
-        // make the snitch bounce off walls...
-        // snitch.bounce(snitch.hitWall());
-        // ...and the mushroom
-        // snitch.bounce(snitch.hitObj(poison));
 
         // check for the game end conditions
         GameState gameState = model.getGameState();
