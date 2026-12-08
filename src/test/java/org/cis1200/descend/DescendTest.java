@@ -24,4 +24,18 @@ public class DescendTest {
 
     }
 
+    @Test
+    public void sweeperBouncesOffWall() {
+        DescendModel model = new DescendModel();
+        model.addEnemy(new Sweeper(model.numRows(), model.numCols(), 0, 0, EnemyType.SWEEPER_SWIFT));
+
+
+    }
+
+    public void stairsAdvanceFloors() {
+        DescendModel model = new DescendModel();
+
+    }
+
+
 }

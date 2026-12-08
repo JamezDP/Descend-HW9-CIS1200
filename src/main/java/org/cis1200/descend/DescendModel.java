@@ -23,11 +23,10 @@ public class DescendModel {
 
     private List<Enemy> enemies = new ArrayList<>();
 
-    private static final EnemyType[] STRONGER_ZOMBIES = {EnemyType.ZOMBIE_FAST,
-            EnemyType.ZOMBIE_SLOW};
+    private static final EnemyType[] ZOMBIE_TYPES = {EnemyType.ZOMBIE_FAST,
+            EnemyType.ZOMBIE_SLOW, EnemyType.ZOMBIE_NORMAL};
     private static final EnemyType[] SWEEPER_TYPES = {EnemyType.SWEEPER_STEADY,
             EnemyType.SWEEPER_SWIFT};
-
 
     public DescendModel() {
         player = new Player(COLS * TILE_SIZE, ROWS * TILE_SIZE);
@@ -54,7 +53,8 @@ public class DescendModel {
     public void setLevelType(int upcomingFloor) {
         if (upcomingFloor == 0) {
             currentLevelType = LevelType.START;
-        } else if (upcomingFloor % 2 != 0) {
+        } else if (upcomingFloor % 2 != 0 || upcomingFloor == 2
+                || upcomingFloor == 6 || upcomingFloor == 10) {
             currentLevelType = LevelType.FIGHT;
         } else if (upcomingFloor % 2 == 0) {
             currentLevelType = LevelType.REST;
@@ -88,7 +88,13 @@ public class DescendModel {
         }
         if (currentLevelType == LevelType.FIGHT) {
             baseGrid();
-            grid[ROWS - 3][COLS - 3] = Tile.STAIRS;
+            int stairRow = rand.nextInt(ROWS - 2) + 1;
+            int stairCol = rand.nextInt(COLS - 2) + 1;
+            while (!unobstructed(stairRow, stairCol)) {
+                stairRow = rand.nextInt(ROWS - 2) + 1;
+                stairCol = rand.nextInt(COLS - 2) + 1;
+            }
+            grid[stairRow][stairCol] = Tile.STAIRS;
             for (int i = 1; i <= currentFloor; i++) {
                 int row = rand.nextInt(ROWS - 2) + 1;
                 int col = rand.nextInt(COLS - 2) + 1;
@@ -105,11 +111,11 @@ public class DescendModel {
                             )
                     );
                 } else {
-                    int zombieIndex = rand.nextInt(STRONGER_ZOMBIES.length);
+                    int zombieIndex = rand.nextInt(ZOMBIE_TYPES.length);
                     enemies.add(
                             new Zombie(
                                     COLS * TILE_SIZE, ROWS * TILE_SIZE,
-                                    col * TILE_SIZE, row * TILE_SIZE, STRONGER_ZOMBIES[zombieIndex]
+                                    col * TILE_SIZE, row * TILE_SIZE, ZOMBIE_TYPES[zombieIndex]
                             )
                     );
                 }
@@ -309,5 +315,10 @@ public class DescendModel {
             }
         }
     }
+
+    void addEnemy(Enemy e) {
+        enemies.add(e);
+    }
+
 
 }

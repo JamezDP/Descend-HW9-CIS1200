@@ -182,7 +182,7 @@ public class DescendCourt extends JPanel {
 
         int wallRGB = WALL_COLOR.getRed() - model.getCurrentFloor() * 4;
         Color wall = new Color(wallRGB, wallRGB, wallRGB);
-        int floorRGB = FLOOR_COLOR.getRed() - model.getCurrentFloor() * 16;
+        int floorRGB = FLOOR_COLOR.getRed() - model.getCurrentFloor() * 15;
         Color floor = new Color(floorRGB, floorRGB, floorRGB);
 
         for (int r = 0; r < model.numRows(); r++) {
