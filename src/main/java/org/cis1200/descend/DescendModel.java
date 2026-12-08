@@ -8,11 +8,11 @@ import java.util.Collections;
 
 public class DescendModel {
 
-    private Player square; // the Black Square, keyboard control
+    private Player player;
     private Tile[][] grid;
     private int currentFloor;
     private GameState gameState;
-    private LevelType nextLevelType;
+    private LevelType currentLevelType;
 
     public static final int ROWS = 30;
     public static final int COLS = 40;
@@ -23,11 +23,11 @@ public class DescendModel {
 
     private List<Enemy> enemies = new ArrayList<>();
 
-    private EnemyType[] zombies = {EnemyType.ZOMBIE_NORMAL, EnemyType.ZOMBIE_FAST, EnemyType.ZOMBIE_SLOW};
-
+    private static final EnemyType[] STRONGER_ZOMBIES = { EnemyType.ZOMBIE_FAST,
+        EnemyType.ZOMBIE_SLOW };
 
     public DescendModel() {
-        square = new Player(COLS * TILE_SIZE, ROWS * TILE_SIZE);
+        player = new Player(COLS * TILE_SIZE, ROWS * TILE_SIZE);
         grid = new Tile[ROWS][COLS];
 
         currentFloor = -1;
@@ -43,24 +43,24 @@ public class DescendModel {
             gameState = GameState.WIN;
             return;
         }
-        checkNextLevel(currentFloor);
+        setLevelType(currentFloor);
         buildGrid();
 
     }
 
-    public void checkNextLevel(int upcomingFloor) {
+    public void setLevelType(int upcomingFloor) {
         if (upcomingFloor == 0) {
-            nextLevelType = LevelType.START;
+            currentLevelType = LevelType.START;
         } else if (upcomingFloor == 1) {
-            nextLevelType = LevelType.FIGHT;
+            currentLevelType = LevelType.FIGHT;
         } else if (upcomingFloor == 2) {
-            nextLevelType = LevelType.REST;
+            currentLevelType = LevelType.REST;
         } else if (upcomingFloor == 3) {
-            nextLevelType = LevelType.FIGHT;
+            currentLevelType = LevelType.FIGHT;
         } else if (upcomingFloor == 4) {
-            nextLevelType = LevelType.REST;
+            currentLevelType = LevelType.REST;
         } else if (upcomingFloor == 5) {
-            nextLevelType = LevelType.FIGHT;
+            currentLevelType = LevelType.FIGHT;
         }
     }
 
@@ -78,7 +78,7 @@ public class DescendModel {
     }
 
     public void buildGrid() {
-        if (nextLevelType == LevelType.START) {
+        if (currentLevelType == LevelType.START) {
             baseGrid();
             for (int r = 0; r < ROWS; r++) {
                 for (int c = 0; c < COLS; c++) {
@@ -89,7 +89,7 @@ public class DescendModel {
             }
             grid[ROWS / 2][COLS / 2 + 3] = Tile.STAIRS;
         }
-        if (nextLevelType == LevelType.FIGHT) {
+        if (currentLevelType == LevelType.FIGHT) {
             baseGrid();
             grid[ROWS - 3][COLS - 3] = Tile.STAIRS;
             for (int i = 1; i <= currentFloor; i++) {
@@ -107,33 +107,45 @@ public class DescendModel {
                                     col * TILE_SIZE, row * TILE_SIZE, EnemyType.ZOMBIE_NORMAL
                             )
                     );
-                }
-                else {
-                    int zombieIndex = rand.nextInt(zombies.length);
+                } else {
+                    int zombieIndex = rand.nextInt(STRONGER_ZOMBIES.length);
                     enemies.add(
                             new Zombie(
                                     COLS * TILE_SIZE, ROWS * TILE_SIZE,
-                                    col * TILE_SIZE, row * TILE_SIZE, zombies[zombieIndex]
+                                    col * TILE_SIZE, row * TILE_SIZE, STRONGER_ZOMBIES[zombieIndex]
                             )
                     );
                 }
 
             }
         }
-        if (nextLevelType == LevelType.REST) {
+        if (currentLevelType == LevelType.REST) {
             baseGrid();
-            grid[rand.nextInt(20) + 9][rand.nextInt(36) + 2] = Tile.STAIRS;
-            grid[rand.nextInt(6) + 2][rand.nextInt(20) + 10] = Tile.SAVE;
+
+            int row = rand.nextInt(20) + 9;
+            int col = rand.nextInt(36) + 2;
+            while (!unobstructed(row, col)) {
+                row = rand.nextInt(20) + 9;
+                col = rand.nextInt(36) + 2;
+            }
+            grid[row][col] = Tile.STAIRS;
+
+            row = rand.nextInt(6) + 2;
+            col = rand.nextInt(20) + 10;
+            while (!unobstructed(row, col)) {
+                row = rand.nextInt(6) + 2;
+                col = rand.nextInt(20) + 10;
+            }
+            grid[row][col] = Tile.SAVE;
 
         }
     }
 
     public boolean unobstructed(int row, int col) {
-        int playerX = square.getPx() / TILE_SIZE;
-        int playerY = square.getPy() / TILE_SIZE;
-        int spawnX = col / TILE_SIZE;
-        int spawnY = row / TILE_SIZE;
-        if (Math.abs(playerX - spawnX) <= 5 && Math.abs(playerY - spawnY) <= 5) {
+        int playerCol = player.getPx() / TILE_SIZE;
+        int playerRow = player.getPy() / TILE_SIZE;
+
+        if (Math.abs(playerCol - col) <= 5 && Math.abs(playerRow - row) <= 5) {
             return false;
         }
 
@@ -171,7 +183,7 @@ public class DescendModel {
     }
 
     public Player getPlayer() {
-        return square;
+        return player;
     }
 
     public List<Enemy> getEnemies() {
@@ -182,8 +194,8 @@ public class DescendModel {
         return gameState;
     }
 
-    public LevelType getNextLevelType() {
-        return nextLevelType;
+    public LevelType getCurrentLevelType() {
+        return currentLevelType;
     }
 
     public int getCurrentFloor() {
@@ -203,11 +215,11 @@ public class DescendModel {
     }
 
     public void movePlayer() {
-        moveGameObj(square);
+        moveGameObj(player);
 
         // check if the center of the player is on STAIRS
-        int centerCol = (square.getPx() + square.getWidth() / 2) / TILE_SIZE;
-        int centerRow = (square.getPy() + square.getHeight() / 2) / TILE_SIZE;
+        int centerCol = (player.getPx() + player.getWidth() / 2) / TILE_SIZE;
+        int centerRow = (player.getPy() + player.getHeight() / 2) / TILE_SIZE;
         if (grid[centerRow][centerCol] == Tile.STAIRS) {
             nextFloor();
         }
@@ -233,7 +245,7 @@ public class DescendModel {
         if (checkY) {
             gameObj.setPy(nextY);
         }
-        //returns boolean so Sweeper knows if it has to turn around when it hits a wall
+        // returns boolean so Sweeper knows if it has to turn around when it hits a wall
         return (checkX && checkY);
     }
 
@@ -243,17 +255,17 @@ public class DescendModel {
         while (iter.hasNext()) {
             current = iter.next();
             current.update(this);
-            if (square.intersects(current)) {
-                square.takeDamage(current.getAttack());
+            if (player.intersects(current)) {
+                player.takeDamage(current.getAttack());
             }
             if (current.isDead()) {
                 iter.remove();
             }
         }
 
-        square.updateHurtCooldown();
-        square.updateAttackCooldown();
-        if (square.isDead()) {
+        player.updateHurtCooldown();
+        player.updateAttackCooldown();
+        if (player.isDead()) {
             gameState = GameState.LOSE;
         }
     }
@@ -269,13 +281,13 @@ public class DescendModel {
     }
 
     public void playerAttack() {
-        if (square.canAttack()) {
-            square.setAttackCooldown();
-            int attack = square.getAttack();
+        if (player.canAttack()) {
+            player.setAttackCooldown();
+            int attack = player.getAttack();
 
             List<Enemy> inRange = getEnemiesInRange(
-                    square.getPx(),
-                    square.getPy(), square.getAttackRadius()
+                    player.getPx(),
+                    player.getPy(), player.getAttackRadius()
             );
 
             for (Enemy e : inRange) {

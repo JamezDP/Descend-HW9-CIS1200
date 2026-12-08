@@ -36,7 +36,7 @@ public class RunDescend implements Runnable {
         // define it as an anonymous inner class that is an instance of
         // ActionListener with its actionPerformed() method overridden. When the
         // button is pressed, actionPerformed() will be called.
-        final JButton reset = new JButton("Reset");
+        final JButton reset = new JButton("Restart");
         reset.addActionListener(e -> court.reset());
         control_panel.add(reset);
 
