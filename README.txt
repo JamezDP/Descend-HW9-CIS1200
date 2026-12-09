@@ -54,6 +54,7 @@ PennKey: jdpotter
   opening the save file.
   DescendModel: all game logic and state (grid, player, enemies, floors,
   collision, saving/loading). No Swing, so it's testable.
+  FloorGenerator: currently unused, placeholder for generating floor grids
   GameObj: provided base class (position, velocity, size).
   Player: HP, immunity frames, attack cooldown, healing.
   Enemy: abstract enemy with HP, attack, and abstract update().
@@ -63,17 +64,20 @@ PennKey: jdpotter
 
 - Were there any significant stumbling blocks while you were implementing your
   game (related to your design, or otherwise)?
-Mixing up row/col and x/y caused out-of-bounds crashes. Stairs spawning
+  Mixing up row/col and x/y caused out-of-bounds crashes. Stairs spawning
   under the player skipped every floor to an instant win. Removing enemies
   in a loop needed Iterator.remove(). Making a bad save file not break the
   game was difficult!
 
 - Evaluate your design. Is there a good separation of functionality? How well is
   private state encapsulated? What would you refactor, if given the chance?
+
   Good Model/View/Controller separation: the model has no Swing, and enemies are polymorphic.
   State is private and the enemy list is returned unmodifiable.
   Refactor: shared HP code for Player and Enemy, static final constants in
   Player, pathfinding for zombies.
+  Changes from my proposal: I cut items entirely for time, as well as the Archer and Thief enemies.
+  I added the Sweeper enemy as a replacement.
 
 
 ========================
@@ -82,5 +86,6 @@ Mixing up row/col and x/y caused out-of-bounds crashes. Stairs spawning
 
 - Cite any external resources (images, tutorials, etc.) that you may have used 
   while implementing your game.
-I used The Mushroom of Doom starter code. I also used Google for helping me understand
-Swing concepts, syntax, and some debugging.
+
+  I used The Mushroom of Doom starter code. I also used Google for helping me understand
+  Swing concepts, syntax, and some debugging.
